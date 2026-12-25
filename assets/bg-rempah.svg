@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B1A0D"/>
+      <stop offset="55%" stop-color="#1E3B28"/>
+      <stop offset="100%" stop-color="#0C1F15"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#sky)"/>
+  <!-- Star Anise & Cinnamon Botanical Engraving -->
+  <g stroke="#E5A03B" stroke-opacity="0.35" fill="#2A170D" fill-opacity="0.65" stroke-width="2">
+    <!-- Star Anise Top Left -->
+    <polygon points="120,100 132,128 162,128 138,146 147,175 120,158 93,175 102,146 78,128 108,128"/>
+    <!-- Star Anise Bottom Right -->
+    <polygon points="480,470 492,498 522,498 498,516 507,545 480,528 453,545 462,516 438,498 468,498"/>
+    <!-- Cinnamon Sticks -->
+    <rect x="380" y="100" width="120" height="22" rx="8" transform="rotate(24 440 111)"/>
+    <rect x="370" y="135" width="120" height="22" rx="8" transform="rotate(15 430 146)"/>
+    <rect x="65" y="480" width="130" height="22" rx="8" transform="rotate(-18 130 491)"/>
+  </g>
+</svg>

@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAFENESIA — Fresh Roasted &amp; Green Beans Indonesian Coffee</title>
+  <link rel="icon" type="image/png" href="assets/logo-kafenesia.png" />
+  <meta name="description" content="Kafenesia.id — Specialty Indonesian Coffee Roaster & Green Beans Supplier since 2016. Kemasan baru 250gr & 1kg siap kirim dari Surabaya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #0A1F14;
+      --roast-dark: #102D1E;
+      --crema-light: #0D2519;
+      --crema-warm: #143624;
+      --card-white: #163B28;
+      --crimson: #D42720;
+      --crimson-dark: #A81B15;
+      --gold: #E5A03B;
+      --forest: #1F573A;
+      --ink: #F5F3EC;
+      --ink-muted: #BDD0C4;
+      --border: #26593E;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--crema-light);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Announcement Bar */
+    .announcement {
+      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), #B84A14);
+      color: #FFFDF9;
+      font-size: 0.74rem;
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .announcement span {
+      background: var(--espresso);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 38, 26, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 160, 59, 0.25);
+      color: #FFFDF9;
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 10px rgba(229, 160, 59, 0.35));
+    }
+    .logo-wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFDF9;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #E6DBD0;
+    }
+    .nav a { position: relative; padding: 4px 0; transition: color 0.15s ease; }
+    .nav a:hover { color: var(--gold); }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.2s ease;
+    }
+    .nav a:hover::after { width: 100%; }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      padding: 9px 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .cart-btn:hover { background: #F4AD4E; transform: translateY(-1px); }
+    .cart-count {
+      background: var(--espresso);
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: var(--radius);
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+    .btn-red {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(212, 39, 32, 0.35);
+    }
+    .btn-red:hover { background: var(--crimson-dark); transform: translateY(-2px); }
+    .btn-gold-outline {
+      background: transparent;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .btn-gold-outline:hover { background: var(--gold); color: var(--espresso); }
+
+    /* Hero: Rich Forest Green & Gold Drama */
+    .hero {
+      background: radial-gradient(circle at 82% 22%, rgba(212, 39, 32, 0.22), transparent 44%),
+                  radial-gradient(circle at 18% 82%, rgba(229, 160, 59, 0.18), transparent 45%),
+                  linear-gradient(135deg, #0D261A 0%, #1B4D34 100%);
+      color: #FFFDF9;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 600px;
+      align-items: center;
+      gap: 44px;
+      padding: 52px 0;
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.7vw, 4.1rem);
+      line-height: 1.03;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 1.04rem;
+      color: #D8CBBF;
+      max-width: 530px;
+      margin-bottom: 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: #E5D7C8;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 18px;
+    }
+    .hero-meta span b { color: var(--gold); }
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: end;
+    }
+    .hero-pack-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(229, 154, 56, 0.35);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+      transition: transform 0.25s ease;
+    }
+    .hero-pack-card:hover { transform: translateY(-4px); }
+    .hero-pouch-stage {
+      position: relative;
+      padding: 18px 14px 8px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .hero-pouch-stage::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62%;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.82) 0%, transparent 72%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-pack-card img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 325px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.68)) contrast(1.03) saturate(0.96);
+    }
+    .hero-pack-card img.is-1kg {
+      transform: scale(1);
+    }
+    .hero-pack-card img.is-250g {
+      transform: scale(1);
+    }
+    .hero-pack-caption {
+      padding: 11px 16px;
+      background: linear-gradient(180deg, rgba(10, 26, 18, 0.72) 0%, rgba(8, 20, 14, 0.94) 100%);
+      border-top: 1px solid rgba(229, 154, 56, 0.22);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .hero-pack-caption strong { color: #FFFDF9; }
+    .hero-pack-caption span { color: var(--gold); font-weight: 600; }
+
+    /* Dynamic Label Overlay on White Sticker Pill */
+    .pouch-label-overlay {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: #1A1412;
+      text-align: center;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .pouch-label-overlay.pos-1kg {
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34%;
+      font-size: 0.68rem;
+    }
+    .pouch-label-overlay.pos-250g {
+      top: 64.5%;
+      left: 52.5%;
+      transform: translate(-50%, -50%);
+      width: 24%;
+      font-size: 0.56rem;
+    }
+
+    /* Bold Color-Blocked Category Strip */
+    .category-strip {
+      background: var(--roast-dark);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .cat-item {
+      padding: 20px 16px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FFFDF9;
+      transition: all 0.2s ease;
+    }
+    .cat-item:last-child { border-right: none; }
+    .cat-item:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+    .cat-item small {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .cat-item:hover small { color: #FFFDF9; }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      text-transform: uppercase;
+      color: #F5F3EC;
+    }
+    .section-header p {
+      color: var(--ink-muted);
+      max-width: 500px;
+      font-size: 0.95rem;
+    }
+
+    /* Packaging Update Showcase */
+    .pack-update {
+      background: linear-gradient(135deg, #152E21 0%, #0B1D14 100%);
+      color: #fff;
+      padding: 64px 0;
+      border-bottom: 3px solid var(--crimson);
+    }
+    .pack-update-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .pack-feature {
+      background: rgba(18, 12, 10, 0.55);
+      border: 1px solid rgba(229, 154, 56, 0.35);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      padding: 20px;
+      align-items: center;
+      backdrop-filter: blur(6px);
+    }
+    .pack-feature img {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 72%);
+      padding: 10px;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+    }
+    .pack-feature h3 {
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .pack-feature p {
+      font-size: 0.88rem;
+      color: #E7E2DA;
+      margin-bottom: 14px;
+    }
+    .spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .spec-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFDF9;
+    }
+
+    /* Filters */
+    .filter-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 8px 15px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1.5px solid var(--border);
+      background: #143624;
+      color: var(--ink);
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .pill-btn.active {
+      background: var(--gold);
+      color: #0A1F14;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(229, 160, 59, 0.3);
+    }
+    .search-input {
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      min-width: 240px;
+      background: #143624;
+      color: #F5F3EC;
+    }
+    .search-input::placeholder { color: #8FA899; }
+
+    /* 3-Card Interactive Catalog Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .product-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-white);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+      transition: background 0.45s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .product-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .selector-stack {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .selector-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .selector-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .card-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(10, 25, 17, 0.72);
+      color: #F5F3EC;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card-select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .product-img-wrap {
+      background-color: #0D2519;
+      background-size: cover;
+      background-position: center;
+      aspect-ratio: 1 / 1.05;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+      padding: 26px 20px 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: background-image 0.4s ease;
+    }
+    .product-img-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,31,20,0.18) 0%, rgba(10,31,20,0.58) 100%);
+      pointer-events: none;
+    }
+    .product-img-wrap::after {
+      content: "";
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56%;
+      height: 16px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, transparent 72%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .product-img-wrap img {
+      position: relative;
+      z-index: 2;
+      width: 78%;
+      height: 84%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.72)) contrast(1.03) saturate(0.96);
+      transition: transform 0.35s ease;
+    }
+    .product-img-wrap img.is-1kg {
+      transform: scale(1.02);
+    }
+    .product-img-wrap img.is-250g {
+      transform: scale(1);
+    }
+    .product-card:hover .product-img-wrap img.is-1kg { transform: scale(1.06); }
+    .product-card:hover .product-img-wrap img.is-250g { transform: scale(1.04); }
+    .origin-badge {
+      position: absolute;
+      z-index: 3;
+      top: 10px; left: 10px;
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+    .type-badge {
+      position: absolute;
+      z-index: 3;
+      top: 10px; right: 10px;
+      background: rgba(18, 12, 10, 0.85);
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .product-cat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+    .product-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #F5F3EC;
+      min-height: 2.5em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-notes {
+      font-size: 0.79rem;
+      color: #F5F3EC;
+      background: rgba(10, 31, 20, 0.65);
+      border-left: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+      min-height: 3.1em;
+      display: flex;
+      align-items: center;
+    }
+    .product-specs {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      min-height: 2.9em;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .variant-row {
+      display: flex;
+      gap: 6px;
+    }
+    .size-opt {
+      flex: 1;
+      padding: 7px 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #0F2A1C;
+      color: #BDD0C4;
+    }
+    .size-opt.active {
+      background: var(--gold);
+      color: #0A1F14;
+      border-color: var(--gold);
+    }
+    .add-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 0.15s ease;
+    }
+    .add-btn:hover { background: var(--crimson-dark); }
+
+    /* Editorial Split */
+    .split-section {
+      background: var(--crema-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .roast-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .roast-item {
+      background: #163B28;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #F5F3EC;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .roast-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+
+    /* B2B / Projects */
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .b2b-card {
+      background: var(--roast-dark);
+      color: #FFFDF9;
+      border-radius: 12px;
+      padding: 30px;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(18, 12, 10, 0.15);
+    }
+    .b2b-card h3 {
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .b2b-card p {
+      font-size: 0.9rem;
+      color: #D8CBBF;
+      margin-bottom: 16px;
+    }
+    .b2b-card ul {
+      list-style: none;
+      font-size: 0.84rem;
+      display: grid;
+      gap: 7px;
+      color: #F4EDE4;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--espresso);
+      color: #D4C8BC;
+      padding: 60px 0 28px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--crimson);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    footer h4 {
+      color: var(--gold);
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer a:hover { color: #fff; }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: #9A8B7E;
+    }
+
+    /* Slide-out Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 12, 10, 0.6);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0; right: -420px;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: var(--crema-light);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.28);
+    }
+    .drawer.open { right: 0; }
+    .drawer-head {
+      background: var(--espresso);
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .cart-item {
+      background: #163B28;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #F5F3EC;
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-ctrl button {
+      width: 26px; height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #0F2A1C;
+      color: #F5F3EC;
+      font-weight: 700;
+    }
+    .drawer-foot {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+      background: #0A1F14;
+    }
+
+    @media (max-width: 1080px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .pack-update-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .split-grid, .b2b-grid, .footer-grid, .cat-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav { display: none; }
+      .pack-feature { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    <span>NEW PACKAGING</span> 250GR &amp; 1KG FLAT BOTTOM ZIPPER READY • HALAL &amp; P-IRT 5103573012457-21 • FRESH ROASTED FROM SURABAYA
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <img class="logo-img" src="assets/logo-kafenesia.png" alt="Logo Kafenesia" />
+        <span class="logo-wordmark">Kafenesia</span>
+      </a>
+      <nav class="nav">
+        <a href="#katalog">Shop Coffee</a>
+        <a href="#kemasan">New Packaging</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#b2b">Projects &amp; B2B</a>
+        <a href="#kontak">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn">
+          Bag <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Authentic Indonesian Coffee • Est. 2016</span>
+        <h1>Indonesian Coffee,<br /><span>Roasted With Bold Craft.</span></h1>
+        <p>
+          Dari dataran tinggi Gayo hingga Lembah Baliem Papua. Kafenesia menghadirkan <strong>Single Origin Arabika, Robusta, Liberika, House Blend</strong>, hingga <strong>Kopi Rempah</strong> dalam kemasan terbaru <strong>250gr &amp; 1kg</strong>.
+        </p>
+        <div class="hero-cta">
+          <a href="#katalog" class="btn btn-red">Explore &amp; Shop Coffee</a>
+          <a href="#b2b" class="btn btn-gold-outline">Wholesale &amp; B2B</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>✓</b> Green &amp; Roasted Beans</span>
+          <span><b>✓</b> 6 Roast Profiles</span>
+          <span><b>✓</b> Halal &amp; P-IRT Certified</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-pack-card" style="background:linear-gradient(180deg, rgba(10,31,20,0.24), rgba(10,31,20,0.68)), url('assets/bg-jawa.jpg') center/cover no-repeat;">
+          <div class="hero-pouch-stage">
+            <img class="is-1kg" src="assets/pack-1kg.png" alt="Kemasan Baru Kafenesia 1kg" />
+            <span class="pouch-label-overlay pos-1kg">Blend Premium</span>
+          </div>
+          <div class="hero-pack-caption">
+            <strong>1000gr / 1kg Pouch</strong>
+            <span>Blend &amp; B2B</span>
+          </div>
+        </div>
+        <div class="hero-pack-card" style="background:linear-gradient(180deg, rgba(10,31,20,0.24), rgba(10,31,20,0.68)), url('assets/bg-aceh.svg') center/cover no-repeat;">
+          <div class="hero-pouch-stage">
+            <img class="is-250g" src="assets/pack-250g.png" alt="Kemasan Baru Kafenesia 250gr" />
+            <span class="pouch-label-overlay pos-250g" style="top:67%; left:52%;">Arabika Gayo</span>
+          </div>
+          <div class="hero-pack-caption">
+            <strong>250gr Pouch</strong>
+            <span>Retail &amp; Single Origin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Quick Strip -->
+  <div class="category-strip">
+    <div class="container cat-grid">
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Single Origin')">
+        Single Origin <small>Arabika • Robusta • Liberika/Excelsa</small>
+      </a>
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Blend', 'Blend Premium')">
+        House Blends <small>Blend Premium &amp; Blend Espresso</small>
+      </a>
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Kopi Rempah')">
+        Kopi Rempah <small>Signature 250gr</small>
+      </a>
+      <a href="#b2b" class="cat-item">
+        Green Beans <small>Raw Coffee Supply</small>
+      </a>
+      <a href="#b2b" class="cat-item">
+        Cafe &amp; Booth <small>Partner &amp; Coffee Bike</small>
+      </a>
+    </div>
+  </div>
+
+  <!-- New Packaging Spotlight -->
+  <section id="kemasan" class="pack-update">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:28px;">
+        <div>
+          <span class="eyebrow">Packaging Update 2026</span>
+          <h2 style="color:#FFFDF9;">Kemasan Baru 250gr &amp; 1kg</h2>
+        </div>
+        <p style="color:#D8E8DF;">Desain pouch merah matte yang kuat dan ikonik dengan pull-tab zipper, label varian &amp; proses yang jelas, serta sertifikasi Halal &amp; P-IRT.</p>
+      </div>
+
+      <div class="pack-update-grid">
+        <div class="pack-feature">
+          <div class="hero-pouch-stage" style="background:linear-gradient(180deg, rgba(10,31,20,0.22), rgba(10,31,20,0.62)), url('assets/bg-rempah.svg') center/cover no-repeat; border-radius:8px; padding:14px 10px 8px;">
+            <img style="height:240px; width:100%; object-fit:contain; position:relative; z-index:2; filter:drop-shadow(0 16px 24px rgba(0,0,0,0.72)) contrast(1.03) saturate(0.96);" src="assets/pack-250g.png" alt="Kemasan Kafenesia 250gr" />
+            <span class="pouch-label-overlay pos-250g" style="top:65%; left:52.5%; width:26%;">Kopi Rempah</span>
+          </div>
+          <div>
+            <h3>Kemasan 250 Gram</h3>
+            <p>Ukuran ideal untuk penikmat kopi rumahan, oleh-oleh, dan varian spesial seperti <strong>Kopi Rempah</strong> (kopi, kayumanis, jahe, cengkeh, kapulaga, bunga lawang, jintan).</p>
+            <div class="spec-tags">
+              <span class="spec-tag">Netto 250 gr</span>
+              <span class="spec-tag">Pull-Tab Zipper</span>
+              <span class="spec-tag">Arabika / Robusta / Liberika</span>
+              <span class="spec-tag">P-IRT 5103573012457-21</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pack-feature">
+          <div class="hero-pouch-stage" style="background:linear-gradient(180deg, rgba(10,31,20,0.22), rgba(10,31,20,0.62)), url('assets/bg-blend.svg') center/cover no-repeat; border-radius:8px; padding:14px 10px 8px;">
+            <img style="height:240px; width:100%; object-fit:contain; position:relative; z-index:2; filter:drop-shadow(0 16px 24px rgba(0,0,0,0.72)) contrast(1.03) saturate(0.96);" src="assets/pack-1kg.png" alt="Kemasan Kafenesia 1kg" />
+            <span class="pouch-label-overlay pos-1kg" style="top:46%; width:36%;">Blend Premium</span>
+          </div>
+          <div>
+            <h3>Kemasan 1000 Gram (1 Kg)</h3>
+            <p>Dirancang khusus untuk kebutuhan coffee shop, kafe, resto, dan kantor. Dilengkapi roda <strong>Roast Date</strong>, label Halal, dan pilihan Blend maupun Single Origin.</p>
+            <div class="spec-tags">
+              <span class="spec-tag">Netto 1000 gr</span>
+              <span class="spec-tag">Halal Certified</span>
+              <span class="spec-tag">Roast Date Wheel</span>
+              <span class="spec-tag">Horeca &amp; Blend Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Catalog: 3 Interactive Cards -->
+  <section id="katalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Explore Our Coffees</span>
+          <h2>3 Kategori Kopi Kafenesia</h2>
+        </div>
+        <p>Pilih jenis, asal, dan proses pada masing-masing kartu di bawah — profil rasa dan nuansa warna kartu akan otomatis menyesuaikan karakter kopi pilihan Anda.</p>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- CARD 1: SINGLE ORIGIN -->
+        <article class="product-card" id="card-so">
+          <div class="product-img-wrap" id="soImgWrap" style="background-image:url('assets/bg-aceh.svg');">
+            <img id="soImg" class="is-250g" src="assets/pack-250g.png" alt="Single Origin Kafenesia" />
+            <span id="soPackLabel" class="pouch-label-overlay pos-250g">Arabika Gayo</span>
+            <span class="origin-badge" id="soIslandBadge" style="background:#1C4E35;">Sumatera</span>
+            <span class="type-badge" id="soTypeBadge">Arabika</span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat-label">1. Single Origin</div>
+            <div class="product-title" id="soTitle">Arabika Gayo — Fullwash</div>
+
+            <div class="selector-stack">
+              <div class="selector-row">
+                <span class="selector-label">Jenis</span>
+                <select class="card-select" id="soType">
+                  <option value="Arabika">Arabika</option>
+                  <option value="Robusta">Robusta</option>
+                  <option value="Liberika / Excelsa">Liberika / Excelsa</option>
+                </select>
+              </div>
+              <div class="selector-row">
+                <span class="selector-label">Asal</span>
+                <select class="card-select" id="soOrigin"></select>
+              </div>
+              <div class="selector-row">
+                <span class="selector-label">Proses</span>
+                <select class="card-select" id="soProcess"></select>
+              </div>
+            </div>
+
+            <div class="product-notes" id="soNotes">Citrus, Black Cherry, Chocolate, Clean</div>
+            <div class="product-specs" id="soSpecs">📍 Aceh Tengah (1800 mdpl)<br />🔥 Roast: Medium</div>
+
+            <div class="card-actions">
+              <div class="variant-row">
+                <button class="size-opt active" onclick="setCardSize('so', '250g', this)">250g</button>
+                <button class="size-opt" onclick="setCardSize('so', '1kg', this)">1kg</button>
+              </div>
+              <button class="add-btn" onclick="addCardToCart('so')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: BLEND -->
+        <article class="product-card" id="card-blend" style="background:linear-gradient(145deg, #2D1518 0%, #143624 100%);">
+          <div class="product-img-wrap" id="blendImgWrap" style="background-image:url('assets/bg-blend.svg');">
+            <img id="blendImg" class="is-1kg" src="assets/pack-1kg.png" alt="Blend Kafenesia" />
+            <span id="blendPackLabel" class="pouch-label-overlay pos-1kg">Blend Premium</span>
+            <span class="origin-badge" style="background:#D42720;">House Blend</span>
+            <span class="type-badge" id="blendTypeBadge">1kg Ready</span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat-label">2. Blend</div>
+            <div class="product-title" id="blendTitle">Blend Premium</div>
+
+            <div class="selector-stack">
+              <div class="selector-row">
+                <span class="selector-label">Varian</span>
+                <select class="card-select" id="blendVariant">
+                  <option value="Blend Premium">Blend Premium</option>
+                  <option value="Blend Espresso">Blend Espresso</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="product-notes" id="blendNotes">Thick Crema, Dark Chocolate, Caramel</div>
+            <div class="product-specs" id="blendSpecs">📍 House Blend Kafenesia (Arabika &amp; Robusta)<br />🔥 Roast: Medium to Dark</div>
+
+            <div class="card-actions">
+              <div class="variant-row">
+                <button class="size-opt" onclick="setCardSize('blend', '250g', this)">250g</button>
+                <button class="size-opt active" onclick="setCardSize('blend', '1kg', this)">1kg</button>
+              </div>
+              <button class="add-btn" onclick="addCardToCart('blend')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: KOPI REMPAH -->
+        <article class="product-card" id="card-rempah" style="background:linear-gradient(145deg, #472112 0%, #173B28 100%);">
+          <div class="product-img-wrap" id="rempahImgWrap" style="background-image:url('assets/bg-rempah.svg');">
+            <img id="rempahImg" class="is-250g" src="assets/pack-250g.png" alt="Kopi Rempah Kafenesia" />
+            <span id="rempahPackLabel" class="pouch-label-overlay pos-250g">Kopi Rempah</span>
+            <span class="origin-badge" style="background:#B45309;">Signature</span>
+            <span class="type-badge">Herbal Coffee</span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat-label">3. Kopi Rempah</div>
+            <div class="product-title">Kopi Rempah Kafenesia</div>
+
+            <div class="selector-stack">
+              <div class="selector-row">
+                <span class="selector-label">Varian</span>
+                <select class="card-select" id="rempahVariant">
+                  <option value="Kopi Rempah Original">Kopi Rempah Original</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="product-notes">Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan</div>
+            <div class="product-specs">📍 Racikan Tradisional Nusantara<br />✨ Khasiat: Stamina &amp; menghangatkan tubuh</div>
+
+            <div class="card-actions">
+              <div class="variant-row">
+                <button class="size-opt active" onclick="setCardSize('rempah', '250g', this)">250g</button>
+                <button class="size-opt" onclick="setCardSize('rempah', '1kg', this)">1kg</button>
+              </div>
+              <button class="add-btn" onclick="addCardToCart('rempah')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Approach / Direct Sourcing & Roast Profiles -->
+  <section id="approach" class="section split-section">
+    <div class="container split-grid">
+      <div>
+        <span class="eyebrow">Our Approach</span>
+        <h2 style="font-size:2.2rem; text-transform:uppercase; margin-bottom:14px;">Sourced Directly From Indonesian Farmers Since 2016</h2>
+        <p style="color:var(--ink-muted); margin-bottom:18px;">
+          Berbasis di Surabaya dengan outlet pertama di Malang, Kafenesia bekerja langsung dengan petani kopi dari Aceh hingga Papua. Tersedia biji mentah (Green Beans) dan sangrai segar (Roasted Beans) dengan metode proses <em>Natural, Wine, Honey, Semiwash, Fullwash,</em> dan <em>Anaerob</em>.
+        </p>
+        <div class="roast-list">
+          <div class="roast-item"><span class="roast-dot" style="background:#B57B4C;"></span><div><strong>1. Light</strong><br /><small style="color:var(--ink-muted);">Fruity &amp; Floral</small></div></div>
+          <div class="roast-item"><span class="roast-dot" style="background:#9C6134;"></span><div><strong>2. Light to Med</strong><br /><small style="color:var(--ink-muted);">Clean &amp; Sweet</small></div></div>
+          <div class="roast-item"><span class="roast-dot" style="background:#7B4521;"></span><div><strong>3. Medium</strong><br /><small style="color:var(--ink-muted);">Balanced Origin</small></div></div>
+          <div class="roast-item"><span class="roast-dot" style="background:#592E14;"></span><div><strong>4. Med to Dark</strong><br /><small style="color:var(--ink-muted);">Chocolaty &amp; Bold</small></div></div>
+          <div class="roast-item"><span class="roast-dot" style="background:#3B1D0D;"></span><div><strong>5. Italian</strong><br /><small style="color:var(--ink-muted);">Classic Espresso</small></div></div>
+          <div class="roast-item"><span class="roast-dot" style="background:#241108;"></span><div><strong>6. Dark</strong><br /><small style="color:var(--ink-muted);">Milk Coffee Base</small></div></div>
+        </div>
+      </div>
+
+      <div style="background:var(--espresso); color:#FFFDF9; border-radius:12px; padding:32px; border-left:5px solid var(--crimson); box-shadow:0 16px 36px rgba(18,12,10,0.18);">
+        <span class="eyebrow">Signature Spotlight</span>
+        <h3 style="font-size:1.55rem; text-transform:uppercase; margin-bottom:10px;">Kopi Rempah &amp; Blend Premium</h3>
+        <p style="color:#D8CBBF; font-size:0.92rem; margin-bottom:18px;">
+          Selain Single Origin Nusantara, Kafenesia hadir dengan dua lini andalan dalam kemasan terbaru:
+        </p>
+        <ul style="list-style:none; display:grid; gap:12px; font-size:0.9rem;">
+          <li style="padding:14px; background:rgba(255,255,255,0.06); border-left:3px solid var(--gold); border-radius:6px;">
+            <strong style="color:var(--gold);">Kopi Rempah (250gr)</strong><br />
+            Paduan kopi dengan kayumanis, jahe, cengkeh, kapulaga, bunga lawang, dan jintan. Berkhasiat meningkatkan stamina dan menghangatkan tubuh.
+          </li>
+          <li style="padding:14px; background:rgba(255,255,255,0.06); border-left:3px solid var(--crimson); border-radius:6px;">
+            <strong style="color:#FF7A73;">Blend Premium (1kg)</strong><br />
+            Racikan khusus untuk mesin espresso dan kopi susu kekinian dengan crema tebal dan rasa konsisten untuk kebutuhan kafe.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B & Projects -->
+  <section id="b2b" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Wholesale &amp; Projects</span>
+          <h2>Partner Bisnis Kopi Bersama Kafenesia</h2>
+        </div>
+        <p>Dari suplai biji kopi rutin untuk cafe hingga paket kemitraan booth &amp; coffee bike siap jualan.</p>
+      </div>
+
+      <div class="b2b-grid">
+        <div class="b2b-card">
+          <h3>Horeca &amp; Roastery Supply</h3>
+          <p>Pasokan Green Beans &amp; Roasted Beans (1kg / karungan) dengan harga grosir dan konsistensi profil sangrai.</p>
+          <ul>
+            <li>• Sampel cupping tersedia</li>
+            <li>• Custom roast profile &amp; blend</li>
+            <li>• Pengiriman dari Surabaya ke seluruh Indonesia</li>
+          </ul>
+        </div>
+        <div class="b2b-card">
+          <h3>Coffee Shop &amp; Mini Booth</h3>
+          <p>Setup bar kedai kopi indoor maupun booth kontainer minimalis lengkap dengan branding Kafenesia.</p>
+          <ul>
+            <li>• Desain booth &amp; layout bar</li>
+            <li>• Paket mesin espresso &amp; grinder</li>
+            <li>• Resep menu &amp; training barista</li>
+          </ul>
+        </div>
+        <div class="b2b-card">
+          <h3>Coffee Bike (Kopi Keliling)</h3>
+          <p>Unit sepeda kopi mobile lengkap dengan grinder N500, mesin espresso, mini genset, dan sistem kasir POS.</p>
+          <ul>
+            <li>• Hemat biaya sewa tempat</li>
+            <li>• Siap untuk event &amp; car free day</li>
+            <li>• Dukungan bahan baku rutin</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <img src="assets/logo-kafenesia.png" alt="Logo Kafenesia" style="width:52px; height:52px; object-fit:contain; border-radius:50%;" />
+            <h4 style="font-size:1.15rem; margin-bottom:0;">KAFENESIA.ID</h4>
+          </div>
+          <p style="margin-bottom:10px;">Fresh Roasted &amp; Green Beans Indonesian Coffee. Operational since June 2016 in Surabaya, East Java.</p>
+          <p class="font-mono" style="font-size:0.74rem; color:var(--gold);">P-IRT No: 5103573012457-21 • HALAL</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#katalog" onclick="quickSelectCard('Single Origin')">Single Origin</a></li>
+            <li><a href="#katalog" onclick="quickSelectCard('Blend', 'Blend Premium')">Blend (Premium &amp; Espresso)</a></li>
+            <li><a href="#katalog" onclick="quickSelectCard('Kopi Rempah')">Kopi Rempah 250gr</a></li>
+            <li><a href="#b2b">Green Beans</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Business &amp; B2B</h4>
+          <ul>
+            <li><a href="#b2b">Wholesale Supply</a></li>
+            <li><a href="#b2b">Mini Booth Setup</a></li>
+            <li><a href="#b2b">Coffee Bike</a></li>
+            <li><a href="#approach">Roast Profiles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://wa.me/628561001113" target="_blank">WA: +62 856 100 1113</a></li>
+            <li><a href="mailto:kafenesia.info@gmail.com">kafenesia.info@gmail.com</a></li>
+            <li>IG: @kafenesia.id</li>
+            <li>FB: Kafenesia ada di sini • TikTok: Kafenesia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KAFENESIA INDONESIA — MOCKUP PREVIEW FOR KAFENESIA.ID</span>
+        <span>BOLD ESPRESSO &amp; CRIMSON THEME</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <strong class="font-display" style="text-transform:uppercase;">Keranjang Pesanan</strong>
+      <button id="closeCartBtn" style="background:none; border:none; color:#fff; font-size:1.2rem;">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:12px;">
+        Klik tombol di bawah untuk mengirim daftar pesanan langsung ke WhatsApp Admin Kafenesia (+62 856 100 1113).
+      </p>
+      <button id="checkoutWaBtn" class="btn btn-red" style="width:100%;">Checkout via WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    const singleOriginData = {
+      "Arabika": {
+        "Gayo": {
+          island: "Sumatera",
+          loc: "Pucuk Deku, Aceh Tengah (1800 mdpl)",
+          bg: "linear-gradient(145deg, #123D29 0%, #3E1824 100%)",
+          badge: "#1C4E35",
+          processes: {
+            "Fullwash": { roast: "Medium", notes: "Clean Citrus, Floral, Dark Chocolate, Crisp Acidity" },
+            "Wine (60 Hari)": { roast: "Medium", notes: "Winey, Tropical Fruit, Sweet, Complex" },
+            "Semiwash": { roast: "Medium", notes: "Syrupy Body, Low Acidity, Black Cherry, Earthy" },
+            "Natural": { roast: "Medium", notes: "Berry Jam, Caramel, Sweet Finish" }
+          }
+        },
+        "Mandheling": {
+          island: "Sumatera",
+          loc: "Mandailing, Sumatera Utara",
+          bg: "linear-gradient(145deg, #163B28 0%, #2C2618 100%)",
+          badge: "#1C4E35",
+          processes: {
+            "Natural": { roast: "Italian", notes: "Caramelize, Tobacco, Clove, Lite Acidity" },
+            "Semiwash": { roast: "Medium to Dark", notes: "Herbal, Spices, Thick Body" }
+          }
+        },
+        "Sidikalang": {
+          island: "Sumatera",
+          loc: "Sidikalang, Sumatera Utara",
+          bg: "linear-gradient(145deg, #10382B 0%, #254D32 100%)",
+          badge: "#1C4E35",
+          processes: {
+            "Semiwash": { roast: "Medium", notes: "Rich Cocoa, Spices, Herbal, Smooth" },
+            "Fullwash": { roast: "Medium", notes: "Clean Body, Mild Spice, Dark Chocolate" }
+          }
+        },
+        "Kerinci": {
+          island: "Sumatera",
+          loc: "Kayu Embun, Kerinci (1800 mdpl)",
+          bg: "linear-gradient(145deg, #183E29 0%, #4A3714 100%)",
+          badge: "#1C4E35",
+          processes: {
+            "Honey": { roast: "Medium", notes: "Sweet Honey, Citrus, Brown Sugar, Clean" },
+            "Natural": { roast: "Medium", notes: "Fruity Sweet, Floral, Bright Acidity" }
+          }
+        },
+        "Temanggung": {
+          island: "Jawa",
+          loc: "Gemawang, Temanggung, Jateng",
+          bg: "linear-gradient(145deg, #1D3523 0%, #4D2C16 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural": { roast: "Medium", notes: "Fruity, Earthy, Smooth, Caramelize, Tobacco" },
+            "Fullwash": { roast: "Medium", notes: "Clean, Mild Nutty, Sweet Finish" }
+          }
+        },
+        "Ijen Blue Mountain": {
+          island: "Jawa",
+          loc: "Ds. Jampit, G. Ijen, Bondowoso (1400m)",
+          bg: "linear-gradient(145deg, #143633 0%, #2E421B 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural": { roast: "Medium", notes: "Jackfruit, Lychee, Mild Acidity, Brown Sugar" },
+            "Fullwash": { roast: "Medium", notes: "Clean Citrus, Floral, Sweet Caramel" }
+          }
+        },
+        "Semeru": {
+          island: "Jawa",
+          loc: "Lereng G. Semeru, Jatim (2150 mdpl)",
+          bg: "linear-gradient(145deg, #1A3B28 0%, #3F291A 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural Anaerob": { roast: "Medium", notes: "Green Apple, Brown Sugar, Flowery, Chocolate" },
+            "Fullwash": { roast: "Medium", notes: "Crisp Apple, Floral, Clean" }
+          }
+        },
+        "Malabar": {
+          island: "Jawa",
+          loc: "Lereng G. Malabar, Bandung (1400m)",
+          bg: "linear-gradient(145deg, #1E3824 0%, #4F2D13 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural": { roast: "Medium", notes: "Banana, Dark Chocolate, Mango, Sweet" },
+            "Honey": { roast: "Medium", notes: "Caramel, Sweet Tropical Fruit" }
+          }
+        },
+        "Halu Banana": {
+          island: "Jawa",
+          loc: "G. Halu, Bandung Barat (1500 mdpl)",
+          bg: "linear-gradient(145deg, #253D20 0%, #5B3E14 100%)",
+          badge: "#B45309",
+          processes: {
+            "Honey Anaerob": { roast: "Medium", notes: "Banana, Tropical Fruit, Sweet Honey" },
+            "Natural": { roast: "Medium", notes: "Ripe Banana, Berries, Creamy" }
+          }
+        },
+        "Kintamani": {
+          island: "Bali",
+          loc: "Kintamani, Bali (1300 mdpl)",
+          bg: "linear-gradient(145deg, #0D3836 0%, #1B4D3E 100%)",
+          badge: "#0F766E",
+          processes: {
+            "Natural": { roast: "Medium", notes: "Citrus, High Acidity, Brown Sugar, Dark Chocolate" },
+            "Fullwash": { roast: "Medium", notes: "Fresh Orange, Clean Body, Sweet" }
+          }
+        },
+        "Flores Bajawa": {
+          island: "Flores",
+          loc: "Ngada, Flores, NTT (1200 mdpl)",
+          bg: "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
+          badge: "#9A3412",
+          processes: {
+            "Fullwash": { roast: "Medium", notes: "Spices, Tropical Fruit, Sweet, Chocolate" },
+            "Natural": { roast: "Medium", notes: "Rich Cocoa, Berry, Warm Spice" }
+          }
+        },
+        "Toraja": {
+          island: "Sulawesi",
+          loc: "Tana Toraja, Sulawesi Selatan",
+          bg: "linear-gradient(145deg, #2D193E 0%, #163826 100%)",
+          badge: "#5B21B6",
+          processes: {
+            "Semiwash": { roast: "Medium", notes: "Specific Toraja Fragrance, Cinnamon, Sweet & Spice" },
+            "Fullwash": { roast: "Medium", notes: "Clean Spice, Cocoa, Low-Med Acidity" }
+          }
+        },
+        "Lembah Baliem & Wamena": {
+          island: "Papua",
+          loc: "Lembah Baliem & Wamena, Papua",
+          bg: "linear-gradient(145deg, #223B1B 0%, #103025 100%)",
+          badge: "#3F6212",
+          processes: {
+            "Semiwash": { roast: "Medium", notes: "Fruity Complex, Brown Sugar, Flowery" },
+            "Fullwash": { roast: "Medium", notes: "Floral, Clean Sweetness, Mild Acidity" }
+          }
+        }
+      },
+      "Robusta": {
+        "Gayo": {
+          island: "Sumatera",
+          loc: "Dataran Tinggi Gayo, Aceh",
+          bg: "linear-gradient(145deg, #133A27 0%, #2B241A 100%)",
+          badge: "#1C4E35",
+          processes: {
+            "Natural": { roast: "Medium to Dark", notes: "Bold Body, Dark Cocoa, Nutty" },
+            "Fullwash": { roast: "Medium to Dark", notes: "Clean Bitter Sweet, Roasted Almond" }
+          }
+        },
+        "Temanggung": {
+          island: "Jawa",
+          loc: "Temanggung, Jawa Tengah",
+          bg: "linear-gradient(145deg, #1D3523 0%, #4A2A15 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural": { roast: "Medium to Dark", notes: "Strong Body, Dark Chocolate, Roasted Nut" },
+            "Semiwash": { roast: "Medium to Dark", notes: "Earthy, Bold Crema, Caramel" }
+          }
+        },
+        "Dampit": {
+          island: "Jawa",
+          loc: "Dampit, Malang, Jawa Timur",
+          bg: "linear-gradient(145deg, #282B19 0%, #4F2614 100%)",
+          badge: "#B45309",
+          processes: {
+            "Wine": { roast: "Medium to Dark", notes: "Thick Body, Winey Hint, Caramel" },
+            "Arumanis": { roast: "Medium to Dark", notes: "Sweet Fruity Hint, Creamy Body" },
+            "Natural": { roast: "Medium to Dark", notes: "Classic Robusta, Bold, Chocolate" }
+          }
+        },
+        "Mokka Java": {
+          island: "Jawa",
+          loc: "G. Kelir, Kec. Jambu, Kab. Semarang",
+          bg: "linear-gradient(145deg, #22341F 0%, #432415 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural": { roast: "Medium to Dark", notes: "Mokka, Bitter Sweet, Thick Body" }
+          }
+        },
+        "Ijen Super": {
+          island: "Jawa",
+          loc: "Lereng G. Ijen, Bondowoso, Jatim",
+          bg: "linear-gradient(145deg, #183629 0%, #3E2814 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural (Biji Kecil)": { roast: "Medium to Dark", notes: "Intense Aroma, Creamy Crema, Cocoa" }
+          }
+        },
+        "Lanang (Peaberry)": {
+          island: "Jawa",
+          loc: "Jawa Timur Pilihan",
+          bg: "linear-gradient(145deg, #1A2F22 0%, #4A1C19 100%)",
+          badge: "#B45309",
+          processes: {
+            "Natural": { roast: "Medium to Dark", notes: "Bold, High Caffeine, Smooth Bitter Sweet" }
+          }
+        },
+        "Kintamani": {
+          island: "Bali",
+          loc: "Kintamani, Bali",
+          bg: "linear-gradient(145deg, #0D3836 0%, #1B4D3E 100%)",
+          badge: "#0F766E",
+          processes: {
+            "Natural": { roast: "Medium to Dark", notes: "Earthy, Nutty, Smooth Body" },
+            "Fullwash": { roast: "Medium to Dark", notes: "Clean Body, Mild Cocoa" }
+          }
+        },
+        "Flores Manggarai": {
+          island: "Flores",
+          loc: "Manggarai, Flores, NTT",
+          bg: "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
+          badge: "#9A3412",
+          processes: {
+            "Natural": { roast: "Medium to Dark", notes: "Spices, Cocoa, Thick Body" },
+            "Fullwash": { roast: "Medium to Dark", notes: "Clean Spice, Dark Chocolate" }
+          }
+        }
+      },
+      "Liberika / Excelsa": {
+        "Nusantara (Wonosalam)": {
+          island: "Jawa",
+          loc: "Wonosalam & Dataran Rendah",
+          bg: "linear-gradient(145deg, #273D18 0%, #4D3812 100%)",
+          badge: "#3F6212",
+          processes: {
+            "Natural": { roast: "Medium", notes: "Jackfruit Aroma, Woody, Sweet Berry" },
+            "Honey": { roast: "Medium", notes: "Exotic Tropical Fruit, Honey Sweet" }
+          }
+        }
+      }
+    };
+
+    const blendData = {
+      "Blend Premium": {
+        bg: "linear-gradient(145deg, #2D1518 0%, #143624 100%)",
+        roast: "Medium to Dark",
+        specs: "📍 House Blend Kafenesia (Arabika & Robusta)",
+        notes: "Thick Crema, Dark Chocolate, Caramel"
+      },
+      "Blend Espresso": {
+        bg: "linear-gradient(145deg, #3B1212 0%, #11291D 100%)",
+        roast: "Italian / Dark",
+        specs: "📍 Commercial Espresso Blend (High Body)",
+        notes: "Bold Body, Intense Dark Cocoa, Rich Crema"
+      }
+    };
+
+    const cardSizes = { so: '250g', blend: '1kg', rempah: '250g' };
+    const cart = [];
+
+    function getPackImg(size) {
+      return size === '1kg' ? 'assets/pack-1kg.png' : 'assets/pack-250g.png';
+    }
+
+    // Populate Single Origin Origin & Process
+    function updateSoOrigins() {
+      const type = document.getElementById('soType').value;
+      const originSelect = document.getElementById('soOrigin');
+      const origins = Object.keys(singleOriginData[type]);
+      originSelect.innerHTML = origins.map(o => `<option value="${o}">${o}</option>`).join('');
+      updateSoProcesses();
+    }
+
+    function updateSoProcesses() {
+      const type = document.getElementById('soType').value;
+      const origin = document.getElementById('soOrigin').value;
+      const procSelect = document.getElementById('soProcess');
+      const item = singleOriginData[type][origin];
+      const procs = Object.keys(item.processes);
+      procSelect.innerHTML = procs.map(p => `<option value="${p}">${p}</option>`).join('');
+      renderSoProfile();
+    }
+
+    function getOriginBgImage(island, origin) {
+      if (origin === 'Gayo') return 'assets/bg-aceh.svg';
+      if (island === 'Sumatera') return 'assets/bg-sumut.svg';
+      if (island === 'Jawa') return 'assets/bg-jawa.jpg';
+      if (island === 'Bali') return 'assets/bg-bali.jpg';
+      if (island === 'Flores') return 'assets/bg-flores.svg';
+      if (island === 'Sulawesi') return 'assets/bg-toraja.svg';
+      if (island === 'Papua') return 'assets/bg-papua.svg';
+      return 'assets/bg-aceh.svg';
+    }
+
+    function renderSoProfile() {
+      const type = document.getElementById('soType').value;
+      const origin = document.getElementById('soOrigin').value;
+      const proc = document.getElementById('soProcess').value;
+      const item = singleOriginData[type][origin];
+      const prof = item.processes[proc];
+
+      document.getElementById('card-so').style.background = item.bg;
+      document.getElementById('soImgWrap').style.backgroundImage = `url('${getOriginBgImage(item.island, origin)}')`;
+      document.getElementById('soIslandBadge').textContent = item.island;
+      document.getElementById('soIslandBadge').style.background = item.badge;
+      document.getElementById('soTypeBadge').textContent = type;
+      document.getElementById('soTitle').textContent = `${type} ${origin} — ${proc}`;
+      document.getElementById('soPackLabel').textContent = `${origin}`;
+      document.getElementById('soNotes').textContent = prof.notes;
+      document.getElementById('soSpecs').innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast}`;
+    }
+
+    function renderBlendProfile() {
+      const variant = document.getElementById('blendVariant').value;
+      const b = blendData[variant];
+      document.getElementById('card-blend').style.background = b.bg;
+      document.getElementById('blendTitle').textContent = variant;
+      document.getElementById('blendPackLabel').textContent = variant;
+      document.getElementById('blendNotes').textContent = b.notes;
+      document.getElementById('blendSpecs').innerHTML = `${b.specs}<br />🔥 Roast: ${b.roast}`;
+    }
+
+    window.setCardSize = function(cardKey, size, btn) {
+      cardSizes[cardKey] = size;
+      const img = document.getElementById(`${cardKey}Img`);
+      img.src = getPackImg(size);
+      img.classList.remove('is-1kg', 'is-250g');
+      img.classList.add(size === '1kg' ? 'is-1kg' : 'is-250g');
+      const label = document.getElementById(`${cardKey}PackLabel`);
+      if (label) {
+        label.classList.remove('pos-1kg', 'pos-250g');
+        label.classList.add(size === '1kg' ? 'pos-1kg' : 'pos-250g');
+      }
+      const siblings = btn.parentElement.querySelectorAll('.size-opt');
+      siblings.forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+    };
+
+    window.addCardToCart = function(cardKey) {
+      let name = '';
+      if (cardKey === 'so') {
+        name = document.getElementById('soTitle').textContent;
+      } else if (cardKey === 'blend') {
+        name = document.getElementById('blendVariant').value;
+      } else {
+        name = 'Kopi Rempah Kafenesia';
+      }
+      const size = cardSizes[cardKey];
+      const existing = cart.find(c => c.name === name && c.size === size);
+      if (existing) existing.qty += 1;
+      else cart.push({ name, size, qty: 1 });
+      renderCart();
+      openDrawer();
+    };
+
+    window.quickSelectCard = function(type, variant) {
+      if (type === 'Single Origin') {
+        document.getElementById('card-so').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (type === 'Blend') {
+        if (variant) {
+          document.getElementById('blendVariant').value = variant;
+          renderBlendProfile();
+        }
+        document.getElementById('card-blend').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (type === 'Kopi Rempah') {
+        document.getElementById('card-rempah').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalQty;
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Keranjang masih kosong. Pilih varian di salah satu dari 3 kartu kopi untuk memulai.</p>';
+        return;
+      }
+      container.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div>
+            <strong style="font-size:0.9rem;">${item.name}</strong>
+            <div class="font-mono" style="font-size:0.74rem; color:var(--ink-muted);">Kemasan ${item.size}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="updateQty(${i}, -1)">-</button>
+            <span class="font-mono" style="font-size:0.82rem;">${item.qty}</span>
+            <button onclick="updateQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateQty = function(i, delta) {
+      cart[i].qty += delta;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      renderCart();
+    };
+
+    document.getElementById('soType').addEventListener('change', updateSoOrigins);
+    document.getElementById('soOrigin').addEventListener('change', updateSoProcesses);
+    document.getElementById('soProcess').addEventListener('change', renderSoProfile);
+    document.getElementById('blendVariant').addEventListener('change', renderBlendProfile);
+
+    function openDrawer() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.getElementById('checkoutWaBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Silakan pilih minimal 1 produk kopi terlebih dahulu.');
+        return;
+      }
+      const lines = cart.map((c, i) => `${i + 1}. ${c.name} (${c.size}) x ${c.qty}`).join('\n');
+      const msg = encodeURIComponent(`Halo Kafenesia, saya ingin memesan:\n${lines}\n\nMohon info total harga & ongkirnya.`);
+      window.open(`https://wa.me/628561001113?text=${msg}`, '_blank');
+    });
+
+    updateSoOrigins();
+    renderBlendProfile();
+    renderCart();
+  </script>
+</body>
+</html>

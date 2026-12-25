@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#291610"/>
+      <stop offset="50%" stop-color="#193B28"/>
+      <stop offset="100%" stop-color="#0D1F16"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#sky)"/>
+  <!-- Flores Misty Mountains -->
+  <path d="M0 300 Q180 140 330 270 T600 220 L600 720 L0 720 Z" fill="#133222"/>
+  <path d="M0 440 Q220 380 420 430 T600 410 L600 720 L0 720 Z" fill="#0D2418"/>
+  <!-- Wae Rebo Conical Mbaru Niang Houses -->
+  <g transform="translate(45, 210)">
+    <polygon points="150,20 280,290 20,290" fill="#2B1D14" stroke="#E5A03B" stroke-opacity="0.55" stroke-width="2.5"/>
+    <path d="M85 155 L215 155 M55 225 L245 225" stroke="#C89B62" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="130" y="245" width="40" height="45" fill="#140D09" stroke="#E5A03B" stroke-opacity="0.45"/>
+    <polygon points="365,65 480,290 250,290" fill="#221710" stroke="#E5A03B" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M310 175 L420 175 M280 235 L450 235" stroke="#C89B62" stroke-opacity="0.25" stroke-width="1.5"/>
+  </g>
+</svg>
