@@ -1144,9 +1144,9 @@
 
         <!-- CARD 3: KOPI REMPAH -->
         <article class="product-card" id="card-rempah" style="background:linear-gradient(145deg, #472112 0%, #173B28 100%);">
-          <div class="product-img-wrap" id="rempahImgWrap" style="background-image:url('assets/bg-rempah.svg');">
-            <img id="rempahImg" class="is-250g" src="assets/pack-250g.png" alt="Kopi Rempah Kafenesia" />
-            <span id="rempahPackLabel" class="pouch-label-overlay pos-250g">Kopi Rempah</span>
+          <div class="product-img-wrap" id="rempahImgWrap" style="padding:0; background:#1A120C;">
+            <img id="rempahImg" class="is-250g" src="assets/kopi-rempah.jpg" alt="Kopi Rempah Kafenesia" style="width:100%; height:100%; object-fit:cover; object-position:center 38%; transform:none;" />
+            <span id="rempahPackLabel" class="pouch-label-overlay pos-250g" style="display:none;">Kopi Rempah</span>
             <span class="origin-badge" style="background:#B45309;">Signature</span>
             <span class="type-badge">Herbal Coffee</span>
           </div>
@@ -1679,13 +1679,34 @@
     window.setCardSize = function(cardKey, size, btn) {
       cardSizes[cardKey] = size;
       const img = document.getElementById(`${cardKey}Img`);
-      img.src = getPackImg(size);
-      img.classList.remove('is-1kg', 'is-250g');
-      img.classList.add(size === '1kg' ? 'is-1kg' : 'is-250g');
       const label = document.getElementById(`${cardKey}PackLabel`);
-      if (label) {
-        label.classList.remove('pos-1kg', 'pos-250g');
-        label.classList.add(size === '1kg' ? 'pos-1kg' : 'pos-250g');
+      if (cardKey === 'rempah' && size === '250g') {
+        img.src = 'assets/kopi-rempah.jpg';
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.objectPosition = 'center 38%';
+        img.style.transform = 'none';
+        document.getElementById('rempahImgWrap').style.padding = '0';
+        if (label) label.style.display = 'none';
+      } else {
+        if (cardKey === 'rempah') {
+          img.style.width = '78%';
+          img.style.height = '84%';
+          img.style.objectFit = 'contain';
+          img.style.objectPosition = 'center';
+          img.style.transform = '';
+          document.getElementById('rempahImgWrap').style.padding = '26px 20px 14px';
+          document.getElementById('rempahImgWrap').style.backgroundImage = "url('assets/bg-rempah.svg')";
+          if (label) label.style.display = 'block';
+        }
+        img.src = getPackImg(size);
+        img.classList.remove('is-1kg', 'is-250g');
+        img.classList.add(size === '1kg' ? 'is-1kg' : 'is-250g');
+        if (label) {
+          label.classList.remove('pos-1kg', 'pos-250g');
+          label.classList.add(size === '1kg' ? 'pos-1kg' : 'pos-250g');
+        }
       }
       const siblings = btn.parentElement.querySelectorAll('.size-opt');
       siblings.forEach(s => s.classList.remove('active'));
