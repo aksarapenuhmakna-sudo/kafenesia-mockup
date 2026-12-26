@@ -1670,10 +1670,16 @@
       const priceLine = price ? `<br />💰 Harga (${sz}): <strong style="color:var(--gold);">${price}</strong>` : '';
       document.getElementById(`${cardKey}Specs`).innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast || 'Medium'}${priceLine}`;
 
-      if (cardKey === 'arabika' && origin === 'Gayo') {
+      const customPhoto = sz === '1kg' ? (item.photo1kg || item.photo) : (item.photo250 || item.photo);
+      const fallbackPhoto = (cardKey === 'arabika' && origin === 'Gayo') ? 'assets/arabika-gayo.jpg'
+        : (cardKey === 'arabika' && origin === 'Mandheling') ? (sz === '1kg' ? 'assets/arabika-mandheling-1kg.jpg' : 'assets/arabika-mandheling-250g.jpg')
+        : null;
+      const fullPhoto = customPhoto || fallbackPhoto;
+
+      if (fullPhoto) {
         wrap.style.padding = '0';
         wrap.style.backgroundImage = 'none';
-        img.src = 'assets/arabika-gayo.jpg';
+        img.src = fullPhoto;
         img.style.width = '100%';
         img.style.height = '100%';
         img.style.objectFit = 'cover';
@@ -1714,10 +1720,14 @@
       const priceLine = price ? `<br />💰 Harga (${sz}): <strong style="color:var(--gold);">${price}</strong>` : '';
       document.getElementById('blendSpecs').innerHTML = `📍 ${b.specs}<br />🔥 Roast: ${b.roast}${priceLine}`;
 
-      if (variant === 'Kopi Rempah') {
+      const customPhoto = sz === '1kg' ? (b.photo1kg || b.photo) : (b.photo250 || b.photo);
+      const fallbackPhoto = variant === 'Kopi Rempah' ? (sz === '1kg' ? 'assets/kopi-rempah-1kg.jpg' : 'assets/kopi-rempah.jpg') : null;
+      const fullPhoto = customPhoto || fallbackPhoto;
+
+      if (fullPhoto) {
         wrap.style.padding = '0';
         wrap.style.backgroundImage = 'none';
-        img.src = sz === '1kg' ? 'assets/kopi-rempah-1kg.jpg' : 'assets/kopi-rempah.jpg';
+        img.src = fullPhoto;
         img.style.width = '100%';
         img.style.height = '100%';
         img.style.objectFit = 'cover';
