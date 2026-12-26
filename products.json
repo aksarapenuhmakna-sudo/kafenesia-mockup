@@ -32,6 +32,7 @@
       "Kerinci": {
         "island": "Sumatera",
         "loc": "Kayu Embun, Kerinci (1800 mdpl)",
+        "photo": "assets/arabika-kerinci.jpg",
         "bgImage": "assets/bg-sumut.jpg",
         "bg": "linear-gradient(145deg, #183E29 0%, #4A3714 100%)",
         "badge": "#1C4E35",
@@ -44,6 +45,7 @@
       "Temanggung": {
         "island": "Jawa",
         "loc": "Gemawang, Temanggung, Jawa Tengah",
+        "photo": "assets/arabika-temanggung.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #1D3523 0%, #4D2C16 100%)",
         "badge": "#B45309",
@@ -55,6 +57,7 @@
       "Semeru": {
         "island": "Jawa",
         "loc": "Lereng G. Semeru, Jawa Timur (2150 mdpl)",
+        "photo": "assets/arabika-semeru.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #1A3B28 0%, #3F291A 100%)",
         "badge": "#B45309",
@@ -77,6 +80,7 @@
       "Kintamani": {
         "island": "Bali",
         "loc": "Kintamani, Bali (1300 mdpl)",
+        "photo": "assets/arabika-kintamani.jpg",
         "bgImage": "assets/bg-bali.jpg",
         "bg": "linear-gradient(145deg, #0D3836 0%, #1B4D3E 100%)",
         "badge": "#0F766E",
@@ -87,6 +91,7 @@
       "Flores Bajawa": {
         "island": "Flores",
         "loc": "Ngada, Flores, NTT (1200 mdpl)",
+        "photo": "assets/arabika-flores-bajawa.jpg",
         "bgImage": "assets/bg-flores.jpg",
         "bg": "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
         "badge": "#9A3412",
@@ -97,6 +102,7 @@
       "Toraja": {
         "island": "Sulawesi",
         "loc": "Tana Toraja, Sulawesi Selatan",
+        "photo": "assets/arabika-toraja.jpg",
         "bgImage": "assets/bg-toraja.jpg",
         "bg": "linear-gradient(145deg, #2D193E 0%, #163826 100%)",
         "badge": "#5B21B6",
@@ -107,6 +113,7 @@
       "Wamena": {
         "island": "Papua",
         "loc": "Lembah Baliem & Wamena, Papua",
+        "photo": "assets/arabika-wamena.jpg",
         "bgImage": "assets/bg-papua.svg",
         "bg": "linear-gradient(145deg, #223B1B 0%, #103025 100%)",
         "badge": "#3F6212",

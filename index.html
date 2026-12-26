@@ -1671,9 +1671,18 @@
       document.getElementById(`${cardKey}Specs`).innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast || 'Medium'}${priceLine}`;
 
       const customPhoto = sz === '1kg' ? (item.photo1kg || item.photo) : (item.photo250 || item.photo);
-      const fallbackPhoto = (cardKey === 'arabika' && origin === 'Gayo') ? 'assets/arabika-gayo.jpg?v=2'
-        : (cardKey === 'arabika' && origin === 'Mandheling') ? (sz === '1kg' ? 'assets/arabika-mandheling-1kg.jpg' : 'assets/arabika-mandheling-250g.jpg')
-        : null;
+      const arabikaFallbackMap = {
+        'Gayo': 'assets/arabika-gayo.jpg?v=2',
+        'Mandheling': sz === '1kg' ? 'assets/arabika-mandheling-1kg.jpg' : 'assets/arabika-mandheling-250g.jpg',
+        'Kerinci': 'assets/arabika-kerinci.jpg',
+        'Temanggung': 'assets/arabika-temanggung.jpg',
+        'Semeru': 'assets/arabika-semeru.jpg',
+        'Kintamani': 'assets/arabika-kintamani.jpg',
+        'Flores Bajawa': 'assets/arabika-flores-bajawa.jpg',
+        'Toraja': 'assets/arabika-toraja.jpg',
+        'Wamena': 'assets/arabika-wamena.jpg'
+      };
+      const fallbackPhoto = cardKey === 'arabika' ? (arabikaFallbackMap[origin] || null) : null;
       const fullPhoto = customPhoto || fallbackPhoto;
 
       if (fullPhoto) {
