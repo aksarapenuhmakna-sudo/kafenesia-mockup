@@ -1714,7 +1714,7 @@
       const priceLine = price ? `<br />💰 Harga (${sz}): <strong style="color:var(--gold);">${price}</strong>` : '';
       document.getElementById('blendSpecs').innerHTML = `📍 ${b.specs}<br />🔥 Roast: ${b.roast}${priceLine}`;
 
-      if (variant === 'Kopi Rempah' && sz === '250g') {
+      if (variant === 'Kopi Rempah') {
         wrap.style.padding = '0';
         wrap.style.backgroundImage = 'none';
         img.src = 'assets/kopi-rempah.jpg';
