@@ -325,14 +325,14 @@
       text-shadow: 0 1px 0 rgba(255,255,255,0.6);
     }
     .pouch-label-overlay.pos-1kg {
-      top: 47%;
+      top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 34%;
       font-size: 0.68rem;
     }
     .pouch-label-overlay.pos-250g {
-      top: 64.5%;
+      top: 72%;
       left: 52.5%;
       transform: translate(-50%, -50%);
       width: 24%;
@@ -970,7 +970,7 @@
         <div class="hero-pack-card" style="background:linear-gradient(180deg, rgba(10,31,20,0.24), rgba(10,31,20,0.68)), url('assets/bg-aceh.svg') center/cover no-repeat;">
           <div class="hero-pouch-stage">
             <img class="is-250g" src="assets/pack-250g.png" alt="Kemasan Baru Kafenesia 250gr" />
-            <span class="pouch-label-overlay pos-250g" style="top:67%; left:52%;">Arabika Gayo</span>
+            <span class="pouch-label-overlay pos-250g" style="top:73%; left:52%;">Arabika Gayo</span>
           </div>
           <div class="hero-pack-caption">
             <strong>250gr Pouch</strong>
@@ -1017,7 +1017,7 @@
         <div class="pack-feature">
           <div class="hero-pouch-stage" style="background:linear-gradient(180deg, rgba(10,31,20,0.22), rgba(10,31,20,0.62)), url('assets/bg-rempah.svg') center/cover no-repeat; border-radius:8px; padding:14px 10px 8px;">
             <img style="height:240px; width:100%; object-fit:contain; position:relative; z-index:2; filter:drop-shadow(0 16px 24px rgba(0,0,0,0.72)) contrast(1.03) saturate(0.96);" src="assets/pack-250g.png" alt="Kemasan Kafenesia 250gr" />
-            <span class="pouch-label-overlay pos-250g" style="top:65%; left:52.5%; width:26%;">Kopi Rempah</span>
+            <span class="pouch-label-overlay pos-250g" style="top:72%; left:52.5%; width:26%;">Kopi Rempah</span>
           </div>
           <div>
             <h3>Kemasan 250 Gram</h3>
@@ -1034,7 +1034,7 @@
         <div class="pack-feature">
           <div class="hero-pouch-stage" style="background:linear-gradient(180deg, rgba(10,31,20,0.22), rgba(10,31,20,0.62)), url('assets/bg-blend.svg') center/cover no-repeat; border-radius:8px; padding:14px 10px 8px;">
             <img style="height:240px; width:100%; object-fit:contain; position:relative; z-index:2; filter:drop-shadow(0 16px 24px rgba(0,0,0,0.72)) contrast(1.03) saturate(0.96);" src="assets/pack-1kg.png" alt="Kemasan Kafenesia 1kg" />
-            <span class="pouch-label-overlay pos-1kg" style="top:46%; width:36%;">Blend Premium</span>
+            <span class="pouch-label-overlay pos-1kg" style="top:56%; width:36%;">Blend Premium</span>
           </div>
           <div>
             <h3>Kemasan 1000 Gram (1 Kg)</h3>
@@ -1611,11 +1611,11 @@
     function getOriginBgImage(island, origin, item) {
       if (item && item.bgImage) return item.bgImage;
       if (origin === 'Gayo') return 'assets/bg-aceh.svg';
-      if (island === 'Sumatera') return 'assets/bg-sumut.svg';
+      if (island === 'Sumatera') return 'assets/bg-sumut.jpg';
       if (island === 'Jawa') return 'assets/bg-jawa.jpg';
       if (island === 'Bali') return 'assets/bg-bali.jpg';
-      if (island === 'Flores') return 'assets/bg-flores.svg';
-      if (island === 'Sulawesi') return 'assets/bg-toraja.svg';
+      if (island === 'Flores') return 'assets/bg-flores.jpg';
+      if (island === 'Sulawesi') return 'assets/bg-toraja.jpg';
       if (island === 'Papua') return 'assets/bg-papua.svg';
       return 'assets/bg-aceh.svg';
     }

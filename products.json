@@ -17,7 +17,7 @@
       "Mandheling": {
         "island": "Sumatera",
         "loc": "Mandailing, Sumatera Utara",
-        "bgImage": "assets/bg-sumut.svg",
+        "bgImage": "assets/bg-sumut.jpg",
         "bg": "linear-gradient(145deg, #163B28 0%, #2C2618 100%)",
         "badge": "#1C4E35",
         "processes": {
@@ -28,7 +28,7 @@
       "Sidikalang": {
         "island": "Sumatera",
         "loc": "Sidikalang, Sumatera Utara",
-        "bgImage": "assets/bg-sumut.svg",
+        "bgImage": "assets/bg-sumut.jpg",
         "bg": "linear-gradient(145deg, #10382B 0%, #254D32 100%)",
         "badge": "#1C4E35",
         "processes": {
@@ -39,7 +39,7 @@
       "Kerinci": {
         "island": "Sumatera",
         "loc": "Kayu Embun, Kerinci (1800 mdpl)",
-        "bgImage": "assets/bg-sumut.svg",
+        "bgImage": "assets/bg-sumut.jpg",
         "bg": "linear-gradient(145deg, #183E29 0%, #4A3714 100%)",
         "badge": "#1C4E35",
         "processes": {
@@ -116,7 +116,7 @@
       "Flores Bajawa": {
         "island": "Flores",
         "loc": "Ngada, Flores, NTT (1200 mdpl)",
-        "bgImage": "assets/bg-flores.svg",
+        "bgImage": "assets/bg-flores.jpg",
         "bg": "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
         "badge": "#9A3412",
         "processes": {
@@ -127,7 +127,7 @@
       "Toraja": {
         "island": "Sulawesi",
         "loc": "Tana Toraja, Sulawesi Selatan",
-        "bgImage": "assets/bg-toraja.svg",
+        "bgImage": "assets/bg-toraja.jpg",
         "bg": "linear-gradient(145deg, #2D193E 0%, #163826 100%)",
         "badge": "#5B21B6",
         "processes": {
@@ -226,7 +226,7 @@
       "Flores Manggarai": {
         "island": "Flores",
         "loc": "Manggarai, Flores, NTT",
-        "bgImage": "assets/bg-flores.svg",
+        "bgImage": "assets/bg-flores.jpg",
         "bg": "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
         "badge": "#9A3412",
         "processes": {
