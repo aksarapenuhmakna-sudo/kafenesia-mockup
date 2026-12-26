@@ -88,11 +88,11 @@
       gap: 10px;
     }
     .logo-img {
-      width: 46px;
-      height: 46px;
+      width: 54px;
+      height: 54px;
       object-fit: contain;
       border-radius: 50%;
-      filter: drop-shadow(0 0 10px rgba(229, 160, 59, 0.35));
+      filter: drop-shadow(0 0 12px rgba(229, 160, 59, 0.42));
     }
     .logo-wordmark {
       font-family: 'Space Grotesk', sans-serif;
@@ -247,51 +247,34 @@
       gap: 18px;
       align-items: end;
     }
-    .hero-pack-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(229, 154, 56, 0.35);
-      border-radius: 12px;
-      padding: 0;
-      overflow: hidden;
-      position: relative;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
-      transition: transform 0.25s ease;
-    }
-    .hero-pack-card:hover { transform: translateY(-4px); }
-    .hero-pouch-stage {
-      position: relative;
-      padding: 18px 14px 8px;
+    .hero-brand-lockup {
       display: flex;
-      justify-content: center;
-      align-items: flex-end;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
     }
-    .hero-pouch-stage::after {
-      content: "";
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 62%;
-      height: 18px;
-      background: radial-gradient(ellipse at center, rgba(0,0,0,0.82) 0%, transparent 72%);
-      z-index: 1;
-      pointer-events: none;
-    }
-    .hero-pack-card img {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 325px;
+    .hero-logo-large {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
       object-fit: contain;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 22px rgba(229, 160, 59, 0.28);
+      flex-shrink: 0;
+    }
+    .hero-video-card {
+      background: rgba(10, 26, 18, 0.72);
+      border: 1.5px solid rgba(229, 160, 56, 0.42);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.52);
+    }
+    .hero-video-card video {
+      width: 100%;
+      max-height: 470px;
       display: block;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.68)) contrast(1.03) saturate(0.96);
-    }
-    .hero-pack-card img.is-1kg {
-      transform: scale(1);
-    }
-    .hero-pack-card img.is-250g {
-      transform: scale(1);
+      object-fit: cover;
+      background: #000;
     }
     .hero-pack-caption {
       padding: 11px 16px;
@@ -918,7 +901,7 @@
   <header class="header">
     <div class="header-inner">
       <a href="#" class="logo">
-        <img class="logo-img" src="assets/logo-kafenesia.png" alt="Logo Kafenesia" />
+        <img class="logo-img" src="assets/logo-kafenesia.png?v=2" alt="Logo Kafenesia" />
         <span class="logo-wordmark">Kafenesia</span>
       </a>
       <nav class="nav">
@@ -940,7 +923,13 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Authentic Indonesian Coffee • Est. 2016</span>
+        <div class="hero-brand-lockup">
+          <img class="hero-logo-large" src="assets/logo-kafenesia.png?v=2" alt="Logo Kafenesia Besar" />
+          <div>
+            <span class="eyebrow" style="margin-bottom:4px;">Authentic Indonesian Coffee • Est. 2016</span>
+            <div style="font-family:'Space Grotesk', sans-serif; font-size:1.15rem; font-weight:700; color:#FFFDF9; letter-spacing:0.06em;">KAFENESIA ROASTERY &amp; GREEN BEANS</div>
+          </div>
+        </div>
         <h1>Indonesian Coffee,<br /><span>Roasted With Bold Craft.</span></h1>
         <p>
           Dari dataran tinggi Gayo hingga Lembah Baliem Papua. Kafenesia menghadirkan <strong>Single Origin Arabika, Robusta, Liberika, House Blend</strong>, hingga <strong>Kopi Rempah</strong> dalam kemasan terbaru <strong>250gr &amp; 1kg</strong>.
@@ -956,26 +945,13 @@
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-pack-card" style="background:linear-gradient(180deg, rgba(10,31,20,0.24), rgba(10,31,20,0.68)), url('assets/bg-jawa.jpg') center/cover no-repeat;">
-          <div class="hero-pouch-stage">
-            <img class="is-1kg" src="assets/pack-1kg.png" alt="Kemasan Baru Kafenesia 1kg" />
-            <span class="pouch-label-overlay pos-1kg">Blend Premium</span>
-          </div>
-          <div class="hero-pack-caption">
-            <strong>1000gr / 1kg Pouch</strong>
-            <span>Blend &amp; B2B</span>
-          </div>
-        </div>
-        <div class="hero-pack-card" style="background:linear-gradient(180deg, rgba(10,31,20,0.24), rgba(10,31,20,0.68)), url('assets/bg-aceh.svg') center/cover no-repeat;">
-          <div class="hero-pouch-stage">
-            <img class="is-250g" src="assets/pack-250g.png" alt="Kemasan Baru Kafenesia 250gr" />
-            <span class="pouch-label-overlay pos-250g" style="top:73%; left:52%;">Arabika Gayo</span>
-          </div>
-          <div class="hero-pack-caption">
-            <strong>250gr Pouch</strong>
-            <span>Retail &amp; Single Origin</span>
-          </div>
+      <div class="hero-video-card">
+        <video controls autoplay muted loop playsinline>
+          <source src="assets/videoroasting.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-pack-caption">
+          <strong>Fresh Roasting Process</strong>
+          <span>Kafenesia Roastery • Surabaya</span>
         </div>
       </div>
     </div>
@@ -1296,9 +1272,12 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-            <img src="assets/logo-kafenesia.png" alt="Logo Kafenesia" style="width:52px; height:52px; object-fit:contain; border-radius:50%;" />
-            <h4 style="font-size:1.15rem; margin-bottom:0;">KAFENESIA.ID</h4>
+          <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px;">
+            <img src="assets/logo-kafenesia.png?v=2" alt="Logo Kafenesia" style="width:92px; height:92px; object-fit:contain; border-radius:50%; border:2px solid var(--gold);" />
+            <div>
+              <h4 style="font-size:1.3rem; margin-bottom:2px;">KAFENESIA.ID</h4>
+              <span class="font-mono" style="font-size:0.72rem; color:var(--ink-muted);">FRESH ROASTED INDONESIAN COFFEE</span>
+            </div>
           </div>
           <p style="margin-bottom:10px;">Fresh Roasted &amp; Green Beans Indonesian Coffee. Operational since June 2016 in Surabaya, East Java.</p>
           <p class="font-mono" style="font-size:0.74rem; color:var(--gold);">P-IRT No: 5103573012457-21 • HALAL</p>
