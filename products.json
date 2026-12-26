@@ -4,7 +4,7 @@
       "Gayo": {
         "island": "Sumatera",
         "loc": "Ds. Pucuk Deku, Bies, Aceh Tengah (1800 mdpl)",
-        "photo": "assets/arabika-gayo.jpg",
+        "photo": "assets/arabika-gayo.jpg?v=2",
         "bgImage": "assets/bg-aceh.svg",
         "bg": "linear-gradient(145deg, #123D29 0%, #3E1824 100%)",
         "badge": "#1C4E35",

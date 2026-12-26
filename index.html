@@ -1066,7 +1066,7 @@
         <!-- CARD 1: ARABIKA -->
         <article class="product-card" id="card-arabika">
           <div class="product-img-wrap" id="arabikaImgWrap" style="padding:0; background:#1A120C;">
-            <img id="arabikaImg" class="is-250g" src="assets/arabika-gayo.jpg" alt="Arabika Kafenesia" style="width:100%; height:100%; object-fit:cover; transform:none;" />
+            <img id="arabikaImg" class="is-250g" src="assets/arabika-gayo.jpg?v=2" alt="Arabika Kafenesia" style="width:100%; height:100%; object-fit:cover; transform:none;" />
             <span id="arabikaPackLabel" class="pouch-label-overlay pos-250g" style="display:none;">Gayo</span>
             <span class="origin-badge" id="arabikaIslandBadge" style="background:#1C4E35;">Sumatera</span>
             <span class="type-badge">Arabika</span>
@@ -1671,7 +1671,7 @@
       document.getElementById(`${cardKey}Specs`).innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast || 'Medium'}${priceLine}`;
 
       const customPhoto = sz === '1kg' ? (item.photo1kg || item.photo) : (item.photo250 || item.photo);
-      const fallbackPhoto = (cardKey === 'arabika' && origin === 'Gayo') ? 'assets/arabika-gayo.jpg'
+      const fallbackPhoto = (cardKey === 'arabika' && origin === 'Gayo') ? 'assets/arabika-gayo.jpg?v=2'
         : (cardKey === 'arabika' && origin === 'Mandheling') ? (sz === '1kg' ? 'assets/arabika-mandheling-1kg.jpg' : 'assets/arabika-mandheling-250g.jpg')
         : null;
       const fullPhoto = customPhoto || fallbackPhoto;
