@@ -146,6 +146,7 @@
       "Lampung": {
         "island": "Sumatera",
         "loc": "Lampung, Sumatera",
+        "photo": "assets/robusta-lampung.jpg",
         "bgImage": "assets/bg-sumut.jpg",
         "bg": "linear-gradient(145deg, #163B28 0%, #362516 100%)",
         "badge": "#1C4E35",
@@ -156,6 +157,7 @@
       "Temanggung": {
         "island": "Jawa",
         "loc": "Temanggung, Jawa Tengah",
+        "photo": "assets/robusta-temanggung.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #1D3523 0%, #4A2A15 100%)",
         "badge": "#B45309",
@@ -166,6 +168,7 @@
       "Dampit": {
         "island": "Jawa",
         "loc": "Dampit, Malang, Jawa Timur",
+        "photo": "assets/robusta-dampit.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #282B19 0%, #4F2614 100%)",
         "badge": "#B45309",
@@ -176,6 +179,7 @@
       "Arumanis": {
         "island": "Jawa",
         "loc": "Dampit / Jawa Timur",
+        "photo": "assets/robusta-arumanis.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #283619 0%, #523114 100%)",
         "badge": "#B45309",
@@ -186,6 +190,7 @@
       "Kintamani": {
         "island": "Bali",
         "loc": "Kintamani, Bali",
+        "photo": "assets/robusta-kintamani.jpg",
         "bgImage": "assets/bg-bali.jpg",
         "bg": "linear-gradient(145deg, #0D3836 0%, #1B4D3E 100%)",
         "badge": "#0F766E",
@@ -196,6 +201,7 @@
       "Ijen": {
         "island": "Jawa",
         "loc": "Lereng G. Ijen, Bondowoso, Jawa Timur",
+        "photo": "assets/robusta-ijen.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #183629 0%, #3E2814 100%)",
         "badge": "#B45309",
@@ -222,6 +228,17 @@
         "processes": {
           "Natural": { "roast": "Medium to Dark", "notes": "Bold, High Caffeine, Smooth Bitter Sweet" }
         }
+      },
+      "Mokka Java": {
+        "island": "Jawa",
+        "loc": "G. Kelir, Kec. Jambu, Kab. Semarang",
+        "photo": "assets/robusta-mokka-java.jpg",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #22341F 0%, #432415 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Mokka, Bitter Sweet, Thick Body" }
+        }
       }
     },
     "Liberika / Excelsa": {
@@ -240,6 +257,7 @@
   },
   "blend": {
     "Blend Espresso": {
+      "photo": "assets/blend-espresso.jpg",
       "bgImage": "assets/bg-blend.svg",
       "bg": "linear-gradient(145deg, #3B1212 0%, #11291D 100%)",
       "roast": "Italian / Dark",
@@ -247,6 +265,7 @@
       "notes": "Bold Body, Intense Dark Cocoa, Rich Crema"
     },
     "Blend Premium": {
+      "photo": "assets/blend-premium.jpg",
       "bgImage": "assets/bg-blend.svg",
       "bg": "linear-gradient(145deg, #2D1518 0%, #143624 100%)",
       "roast": "Medium to Dark",

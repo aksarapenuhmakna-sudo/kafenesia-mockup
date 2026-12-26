@@ -1682,7 +1682,17 @@
         'Toraja': 'assets/arabika-toraja.jpg?v=2',
         'Wamena': 'assets/arabika-wamena.jpg?v=3'
       };
-      const fallbackPhoto = cardKey === 'arabika' ? (arabikaFallbackMap[origin] || null) : null;
+      const robustaFallbackMap = {
+        'Lampung': 'assets/robusta-lampung.jpg',
+        'Temanggung': 'assets/robusta-temanggung.jpg',
+        'Dampit': 'assets/robusta-dampit.jpg',
+        'Arumanis': 'assets/robusta-arumanis.jpg',
+        'Kintamani': 'assets/robusta-kintamani.jpg',
+        'Ijen': 'assets/robusta-ijen.jpg',
+        'Mokka Java': 'assets/robusta-mokka-java.jpg'
+      };
+      const fallbackPhoto = cardKey === 'arabika' ? (arabikaFallbackMap[origin] || null)
+        : (cardKey === 'robusta' ? (robustaFallbackMap[origin] || null) : null);
       const fullPhoto = customPhoto || fallbackPhoto;
 
       if (fullPhoto) {
@@ -1730,7 +1740,12 @@
       document.getElementById('blendSpecs').innerHTML = `📍 ${b.specs}<br />🔥 Roast: ${b.roast}${priceLine}`;
 
       const customPhoto = sz === '1kg' ? (b.photo1kg || b.photo) : (b.photo250 || b.photo);
-      const fallbackPhoto = variant === 'Kopi Rempah' ? (sz === '1kg' ? 'assets/kopi-rempah-1kg.jpg' : 'assets/kopi-rempah.jpg') : null;
+      const blendFallbackMap = {
+        'Blend Espresso': 'assets/blend-espresso.jpg',
+        'Blend Premium': 'assets/blend-premium.jpg',
+        'Kopi Rempah': sz === '1kg' ? 'assets/kopi-rempah-1kg.jpg' : 'assets/kopi-rempah.jpg'
+      };
+      const fallbackPhoto = blendFallbackMap[variant] || null;
       const fullPhoto = customPhoto || fallbackPhoto;
 
       if (fullPhoto) {
