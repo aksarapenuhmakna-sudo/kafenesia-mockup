@@ -1,0 +1,277 @@
+{
+  "singleOrigin": {
+    "Arabika": {
+      "Gayo": {
+        "island": "Sumatera",
+        "loc": "Pucuk Deku, Aceh Tengah (1800 mdpl)",
+        "bgImage": "assets/bg-aceh.svg",
+        "bg": "linear-gradient(145deg, #123D29 0%, #3E1824 100%)",
+        "badge": "#1C4E35",
+        "processes": {
+          "Fullwash": { "roast": "Medium", "notes": "Clean Citrus, Floral, Dark Chocolate, Crisp Acidity" },
+          "Wine (60 Hari)": { "roast": "Medium", "notes": "Winey, Tropical Fruit, Sweet, Complex" },
+          "Semiwash": { "roast": "Medium", "notes": "Syrupy Body, Low Acidity, Black Cherry, Earthy" },
+          "Natural": { "roast": "Medium", "notes": "Berry Jam, Caramel, Sweet Finish" }
+        }
+      },
+      "Mandheling": {
+        "island": "Sumatera",
+        "loc": "Mandailing, Sumatera Utara",
+        "bgImage": "assets/bg-sumut.svg",
+        "bg": "linear-gradient(145deg, #163B28 0%, #2C2618 100%)",
+        "badge": "#1C4E35",
+        "processes": {
+          "Natural": { "roast": "Italian", "notes": "Caramelize, Tobacco, Clove, Lite Acidity" },
+          "Semiwash": { "roast": "Medium to Dark", "notes": "Herbal, Spices, Thick Body" }
+        }
+      },
+      "Sidikalang": {
+        "island": "Sumatera",
+        "loc": "Sidikalang, Sumatera Utara",
+        "bgImage": "assets/bg-sumut.svg",
+        "bg": "linear-gradient(145deg, #10382B 0%, #254D32 100%)",
+        "badge": "#1C4E35",
+        "processes": {
+          "Semiwash": { "roast": "Medium", "notes": "Rich Cocoa, Spices, Herbal, Smooth" },
+          "Fullwash": { "roast": "Medium", "notes": "Clean Body, Mild Spice, Dark Chocolate" }
+        }
+      },
+      "Kerinci": {
+        "island": "Sumatera",
+        "loc": "Kayu Embun, Kerinci (1800 mdpl)",
+        "bgImage": "assets/bg-sumut.svg",
+        "bg": "linear-gradient(145deg, #183E29 0%, #4A3714 100%)",
+        "badge": "#1C4E35",
+        "processes": {
+          "Honey": { "roast": "Medium", "notes": "Sweet Honey, Citrus, Brown Sugar, Clean" },
+          "Natural": { "roast": "Medium", "notes": "Fruity Sweet, Floral, Bright Acidity" }
+        }
+      },
+      "Temanggung": {
+        "island": "Jawa",
+        "loc": "Gemawang, Temanggung, Jateng",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #1D3523 0%, #4D2C16 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium", "notes": "Fruity, Earthy, Smooth, Caramelize, Tobacco" },
+          "Fullwash": { "roast": "Medium", "notes": "Clean, Mild Nutty, Sweet Finish" }
+        }
+      },
+      "Ijen Blue Mountain": {
+        "island": "Jawa",
+        "loc": "Ds. Jampit, G. Ijen, Bondowoso (1400m)",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #143633 0%, #2E421B 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium", "notes": "Jackfruit, Lychee, Mild Acidity, Brown Sugar" },
+          "Fullwash": { "roast": "Medium", "notes": "Clean Citrus, Floral, Sweet Caramel" }
+        }
+      },
+      "Semeru": {
+        "island": "Jawa",
+        "loc": "Lereng G. Semeru, Jatim (2150 mdpl)",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #1A3B28 0%, #3F291A 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural Anaerob": { "roast": "Medium", "notes": "Green Apple, Brown Sugar, Flowery, Chocolate" },
+          "Fullwash": { "roast": "Medium", "notes": "Crisp Apple, Floral, Clean" }
+        }
+      },
+      "Malabar": {
+        "island": "Jawa",
+        "loc": "Lereng G. Malabar, Bandung (1400m)",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #1E3824 0%, #4F2D13 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium", "notes": "Banana, Dark Chocolate, Mango, Sweet" },
+          "Honey": { "roast": "Medium", "notes": "Caramel, Sweet Tropical Fruit" }
+        }
+      },
+      "Halu Banana": {
+        "island": "Jawa",
+        "loc": "G. Halu, Bandung Barat (1500 mdpl)",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #253D20 0%, #5B3E14 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Honey Anaerob": { "roast": "Medium", "notes": "Banana, Tropical Fruit, Sweet Honey" },
+          "Natural": { "roast": "Medium", "notes": "Ripe Banana, Berries, Creamy" }
+        }
+      },
+      "Kintamani": {
+        "island": "Bali",
+        "loc": "Kintamani, Bali (1300 mdpl)",
+        "bgImage": "assets/bg-bali.jpg",
+        "bg": "linear-gradient(145deg, #0D3836 0%, #1B4D3E 100%)",
+        "badge": "#0F766E",
+        "processes": {
+          "Natural": { "roast": "Medium", "notes": "Citrus, High Acidity, Brown Sugar, Dark Chocolate" },
+          "Fullwash": { "roast": "Medium", "notes": "Fresh Orange, Clean Body, Sweet" }
+        }
+      },
+      "Flores Bajawa": {
+        "island": "Flores",
+        "loc": "Ngada, Flores, NTT (1200 mdpl)",
+        "bgImage": "assets/bg-flores.svg",
+        "bg": "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
+        "badge": "#9A3412",
+        "processes": {
+          "Fullwash": { "roast": "Medium", "notes": "Spices, Tropical Fruit, Sweet, Chocolate" },
+          "Natural": { "roast": "Medium", "notes": "Rich Cocoa, Berry, Warm Spice" }
+        }
+      },
+      "Toraja": {
+        "island": "Sulawesi",
+        "loc": "Tana Toraja, Sulawesi Selatan",
+        "bgImage": "assets/bg-toraja.svg",
+        "bg": "linear-gradient(145deg, #2D193E 0%, #163826 100%)",
+        "badge": "#5B21B6",
+        "processes": {
+          "Semiwash": { "roast": "Medium", "notes": "Specific Toraja Fragrance, Cinnamon, Sweet & Spice" },
+          "Fullwash": { "roast": "Medium", "notes": "Clean Spice, Cocoa, Low-Med Acidity" }
+        }
+      },
+      "Lembah Baliem & Wamena": {
+        "island": "Papua",
+        "loc": "Lembah Baliem & Wamena, Papua",
+        "bgImage": "assets/bg-papua.svg",
+        "bg": "linear-gradient(145deg, #223B1B 0%, #103025 100%)",
+        "badge": "#3F6212",
+        "processes": {
+          "Semiwash": { "roast": "Medium", "notes": "Fruity Complex, Brown Sugar, Flowery" },
+          "Fullwash": { "roast": "Medium", "notes": "Floral, Clean Sweetness, Mild Acidity" }
+        }
+      }
+    },
+    "Robusta": {
+      "Gayo": {
+        "island": "Sumatera",
+        "loc": "Dataran Tinggi Gayo, Aceh",
+        "bgImage": "assets/bg-aceh.svg",
+        "bg": "linear-gradient(145deg, #133A27 0%, #2B241A 100%)",
+        "badge": "#1C4E35",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Bold Body, Dark Cocoa, Nutty" },
+          "Fullwash": { "roast": "Medium to Dark", "notes": "Clean Bitter Sweet, Roasted Almond" }
+        }
+      },
+      "Temanggung": {
+        "island": "Jawa",
+        "loc": "Temanggung, Jawa Tengah",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #1D3523 0%, #4A2A15 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Strong Body, Dark Chocolate, Roasted Nut" },
+          "Semiwash": { "roast": "Medium to Dark", "notes": "Earthy, Bold Crema, Caramel" }
+        }
+      },
+      "Dampit": {
+        "island": "Jawa",
+        "loc": "Dampit, Malang, Jawa Timur",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #282B19 0%, #4F2614 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Wine": { "roast": "Medium to Dark", "notes": "Thick Body, Winey Hint, Caramel" },
+          "Arumanis": { "roast": "Medium to Dark", "notes": "Sweet Fruity Hint, Creamy Body" },
+          "Natural": { "roast": "Medium to Dark", "notes": "Classic Robusta, Bold, Chocolate" }
+        }
+      },
+      "Mokka Java": {
+        "island": "Jawa",
+        "loc": "G. Kelir, Kec. Jambu, Kab. Semarang",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #22341F 0%, #432415 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Mokka, Bitter Sweet, Thick Body" }
+        }
+      },
+      "Ijen Super": {
+        "island": "Jawa",
+        "loc": "Lereng G. Ijen, Bondowoso, Jatim",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #183629 0%, #3E2814 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural (Biji Kecil)": { "roast": "Medium to Dark", "notes": "Intense Aroma, Creamy Crema, Cocoa" }
+        }
+      },
+      "Lanang (Peaberry)": {
+        "island": "Jawa",
+        "loc": "Jawa Timur Pilihan",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #1A2F22 0%, #4A1C19 100%)",
+        "badge": "#B45309",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Bold, High Caffeine, Smooth Bitter Sweet" }
+        }
+      },
+      "Kintamani": {
+        "island": "Bali",
+        "loc": "Kintamani, Bali",
+        "bgImage": "assets/bg-bali.jpg",
+        "bg": "linear-gradient(145deg, #0D3836 0%, #1B4D3E 100%)",
+        "badge": "#0F766E",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Earthy, Nutty, Smooth Body" },
+          "Fullwash": { "roast": "Medium to Dark", "notes": "Clean Body, Mild Cocoa" }
+        }
+      },
+      "Flores Manggarai": {
+        "island": "Flores",
+        "loc": "Manggarai, Flores, NTT",
+        "bgImage": "assets/bg-flores.svg",
+        "bg": "linear-gradient(145deg, #3D1F14 0%, #1A402B 100%)",
+        "badge": "#9A3412",
+        "processes": {
+          "Natural": { "roast": "Medium to Dark", "notes": "Spices, Cocoa, Thick Body" },
+          "Fullwash": { "roast": "Medium to Dark", "notes": "Clean Spice, Dark Chocolate" }
+        }
+      }
+    },
+    "Liberika / Excelsa": {
+      "Nusantara (Wonosalam)": {
+        "island": "Jawa",
+        "loc": "Wonosalam & Dataran Rendah",
+        "bgImage": "assets/bg-jawa.jpg",
+        "bg": "linear-gradient(145deg, #273D18 0%, #4D3812 100%)",
+        "badge": "#3F6212",
+        "processes": {
+          "Natural": { "roast": "Medium", "notes": "Jackfruit Aroma, Woody, Sweet Berry" },
+          "Honey": { "roast": "Medium", "notes": "Exotic Tropical Fruit, Honey Sweet" }
+        }
+      }
+    }
+  },
+  "blend": {
+    "Blend Premium": {
+      "bgImage": "assets/bg-blend.svg",
+      "bg": "linear-gradient(145deg, #2D1518 0%, #143624 100%)",
+      "roast": "Medium to Dark",
+      "specs": "House Blend Kafenesia (Arabika & Robusta)",
+      "notes": "Thick Crema, Dark Chocolate, Caramel"
+    },
+    "Blend Espresso": {
+      "bgImage": "assets/bg-blend.svg",
+      "bg": "linear-gradient(145deg, #3B1212 0%, #11291D 100%)",
+      "roast": "Italian / Dark",
+      "specs": "Commercial Espresso Blend (High Body)",
+      "notes": "Bold Body, Intense Dark Cocoa, Rich Crema"
+    }
+  },
+  "rempah": {
+    "Kopi Rempah Original": {
+      "bgImage": "assets/bg-rempah.svg",
+      "bg": "linear-gradient(145deg, #472112 0%, #173B28 100%)",
+      "specs": "Racikan Tradisional Nusantara",
+      "benefit": "Stamina & menghangatkan tubuh",
+      "notes": "Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan"
+    }
+  }
+}

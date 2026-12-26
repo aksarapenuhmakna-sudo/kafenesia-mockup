@@ -1163,8 +1163,8 @@
               </div>
             </div>
 
-            <div class="product-notes">Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan</div>
-            <div class="product-specs">📍 Racikan Tradisional Nusantara<br />✨ Khasiat: Stamina &amp; menghangatkan tubuh</div>
+            <div class="product-notes" id="rempahNotes">Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan</div>
+            <div class="product-specs" id="rempahSpecs">📍 Racikan Tradisional Nusantara<br />✨ Khasiat: Stamina &amp; menghangatkan tubuh</div>
 
             <div class="card-actions">
               <div class="variant-row">
@@ -1328,7 +1328,7 @@
   </aside>
 
   <script>
-    const singleOriginData = {
+    let singleOriginData = {
       "Arabika": {
         "Gayo": {
           island: "Sumatera",
@@ -1557,7 +1557,7 @@
       }
     };
 
-    const blendData = {
+    let blendData = {
       "Blend Premium": {
         bg: "linear-gradient(145deg, #2D1518 0%, #143624 100%)",
         roast: "Medium to Dark",
@@ -1598,7 +1598,18 @@
       renderSoProfile();
     }
 
-    function getOriginBgImage(island, origin) {
+    let rempahData = {
+      "Kopi Rempah Original": {
+        bgImage: "assets/bg-rempah.svg",
+        bg: "linear-gradient(145deg, #472112 0%, #173B28 100%)",
+        specs: "Racikan Tradisional Nusantara",
+        benefit: "Stamina & menghangatkan tubuh",
+        notes: "Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan"
+      }
+    };
+
+    function getOriginBgImage(island, origin, item) {
+      if (item && item.bgImage) return item.bgImage;
       if (origin === 'Gayo') return 'assets/bg-aceh.svg';
       if (island === 'Sumatera') return 'assets/bg-sumut.svg';
       if (island === 'Jawa') return 'assets/bg-jawa.jpg';
@@ -1617,7 +1628,7 @@
       const prof = item.processes[proc];
 
       document.getElementById('card-so').style.background = item.bg;
-      document.getElementById('soImgWrap').style.backgroundImage = `url('${getOriginBgImage(item.island, origin)}')`;
+      document.getElementById('soImgWrap').style.backgroundImage = `url('${getOriginBgImage(item.island, origin, item)}')`;
       document.getElementById('soIslandBadge').textContent = item.island;
       document.getElementById('soIslandBadge').style.background = item.badge;
       document.getElementById('soTypeBadge').textContent = type;
@@ -1630,11 +1641,39 @@
     function renderBlendProfile() {
       const variant = document.getElementById('blendVariant').value;
       const b = blendData[variant];
-      document.getElementById('card-blend').style.background = b.bg;
+      if (!b) return;
+      document.getElementById('card-blend').style.background = b.bg || 'linear-gradient(145deg, #2D1518 0%, #143624 100%)';
+      if (b.bgImage) document.getElementById('blendImgWrap').style.backgroundImage = `url('${b.bgImage}')`;
       document.getElementById('blendTitle').textContent = variant;
       document.getElementById('blendPackLabel').textContent = variant;
       document.getElementById('blendNotes').textContent = b.notes;
-      document.getElementById('blendSpecs').innerHTML = `${b.specs}<br />🔥 Roast: ${b.roast}`;
+      document.getElementById('blendSpecs').innerHTML = `📍 ${b.specs}<br />🔥 Roast: ${b.roast}`;
+    }
+
+    function renderRempahProfile() {
+      const variant = document.getElementById('rempahVariant').value;
+      const r = rempahData[variant];
+      if (!r) return;
+      document.getElementById('card-rempah').style.background = r.bg || 'linear-gradient(145deg, #472112 0%, #173B28 100%)';
+      if (r.bgImage) document.getElementById('rempahImgWrap').style.backgroundImage = `url('${r.bgImage}')`;
+      document.getElementById('rempahPackLabel').textContent = variant.replace(' Original', '');
+      document.getElementById('rempahNotes').textContent = r.notes;
+      document.getElementById('rempahSpecs').innerHTML = `📍 ${r.specs}<br />✨ Khasiat: ${r.benefit}`;
+    }
+
+    function populateAllCatalogSelectors() {
+      const soTypeSel = document.getElementById('soType');
+      const types = Object.keys(singleOriginData);
+      soTypeSel.innerHTML = types.map(t => `<option value="${t}">${t}</option>`).join('');
+      updateSoOrigins();
+
+      const blendSel = document.getElementById('blendVariant');
+      blendSel.innerHTML = Object.keys(blendData).map(k => `<option value="${k}">${k}</option>`).join('');
+      renderBlendProfile();
+
+      const rempahSel = document.getElementById('rempahVariant');
+      rempahSel.innerHTML = Object.keys(rempahData).map(k => `<option value="${k}">${k}</option>`).join('');
+      renderRempahProfile();
     }
 
     window.setCardSize = function(cardKey, size, btn) {
@@ -1717,6 +1756,7 @@
     document.getElementById('soOrigin').addEventListener('change', updateSoProcesses);
     document.getElementById('soProcess').addEventListener('change', renderSoProfile);
     document.getElementById('blendVariant').addEventListener('change', renderBlendProfile);
+    document.getElementById('rempahVariant').addEventListener('change', renderRempahProfile);
 
     function openDrawer() {
       document.getElementById('cartDrawer').classList.add('open');
@@ -1741,9 +1781,19 @@
       window.open(`https://wa.me/628561001113?text=${msg}`, '_blank');
     });
 
-    updateSoOrigins();
-    renderBlendProfile();
+    populateAllCatalogSelectors();
     renderCart();
+
+    fetch('products.json?v=' + Date.now())
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!data) return;
+        if (data.singleOrigin) singleOriginData = data.singleOrigin;
+        if (data.blend) blendData = data.blend;
+        if (data.rempah) rempahData = data.rempah;
+        populateAllCatalogSelectors();
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>

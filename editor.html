@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor Produk — KAFENESIA.ID</title>
+  <link rel="icon" type="image/png" href="assets/logo-kafenesia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A1F14;
+      --bg-mid: #102D1E;
+      --bg-card: #163B28;
+      --crimson: #D42720;
+      --crimson-dark: #A81B15;
+      --gold: #E5A03B;
+      --ink: #F5F3EC;
+      --ink-muted: #BDD0C4;
+      --border: #26593E;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .topbar {
+      background: #081810;
+      border-bottom: 1px solid rgba(229, 160, 59, 0.25);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; }
+    .brand strong { font-size: 1.1rem; letter-spacing: 0.04em; }
+    .brand small { display: block; color: var(--gold); font-size: 0.75rem; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 28px 24px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.84rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-red { background: var(--crimson); color: #fff; }
+    .btn-red:hover { background: var(--crimson-dark); }
+    .btn-gold { background: var(--gold); color: #0A1F14; }
+    .btn-gold:hover { background: #F0B154; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-danger { background: rgba(212, 39, 32, 0.18); color: #FF9A95; border-color: rgba(212, 39, 32, 0.4); padding: 6px 12px; font-size: 0.76rem; }
+    .btn-danger:hover { background: var(--crimson); color: #fff; }
+
+    .publish-bar {
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .publish-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0B2015;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-mid);
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0A1F14;
+      border-color: var(--gold);
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .list-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      background: rgba(10, 31, 20, 0.45);
+      font-size: 0.88rem;
+    }
+    .list-item:hover { border-color: var(--gold); }
+    .list-item.active {
+      background: var(--bg-dark);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .proc-card {
+      background: #0D2418;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .status-msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      display: none;
+    }
+    .status-msg.ok { display: block; background: rgba(31, 138, 76, 0.2); border: 1px solid #2EB866; color: #A6F4C5; }
+    .status-msg.err { display: block; background: rgba(212, 39, 32, 0.2); border: 1px solid var(--crimson); color: #FFB4B0; }
+
+    @media (max-width: 860px) {
+      .editor-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-kafenesia.png" alt="Kafenesia" />
+      <div>
+        <strong>EDITOR PRODUK KAFENESIA</strong>
+        <small>Ubah varian, asal, proses, dan tasting notes tanpa ubah desain web</small>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-outline">← Lihat Website</a>
+      <button class="btn btn-outline" onclick="downloadJson()">⬇ Download products.json</button>
+      <button class="btn btn-red" onclick="publishToGitHub()">☁ Simpan &amp; Publish ke GitHub</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Publish Settings -->
+    <section class="publish-bar">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong style="color:var(--gold);">Publish Langsung ke Website (GitHub Pages)</strong>
+          <p style="font-size:0.82rem; color:var(--ink-muted);">Masukkan GitHub Personal Access Token (disimpan hanya di browser Anda sendiri) untuk langsung menyimpan perubahan ke <code>aksarapenuhmakna-sudo/kafenesia-mockup</code>.</p>
+        </div>
+      </div>
+      <div class="publish-row">
+        <input type="password" id="ghToken" class="input" style="max-width:420px;" placeholder="Tempel GitHub Token (ghp_... atau github_pat_...)" />
+        <button class="btn btn-gold" onclick="saveToken()">Simpan Token di Browser</button>
+      </div>
+      <div id="statusBox" class="status-msg"></div>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('so', this)">1. Single Origin</button>
+      <button class="tab-btn" onclick="switchTab('blend', this)">2. Blend</button>
+      <button class="tab-btn" onclick="switchTab('rempah', this)">3. Kopi Rempah</button>
+    </div>
+
+    <!-- TAB 1: SINGLE ORIGIN -->
+    <section id="tab-so" class="editor-grid">
+      <div class="panel">
+        <div class="field" style="margin-bottom:14px;">
+          <label>Pilih Jenis Biji</label>
+          <select id="edSoType" onchange="renderSoOriginList()"></select>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <label class="mono" style="font-size:0.74rem; color:var(--ink-muted);">DAFTAR ORIGIN</label>
+          <button class="btn btn-gold" style="padding:5px 10px; font-size:0.75rem;" onclick="addSoOrigin()">+ Tambah</button>
+        </div>
+        <div id="soOriginList"></div>
+      </div>
+
+      <div class="panel" id="soFormPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 id="soFormTitle">Edit Origin</h3>
+          <button class="btn btn-danger" onclick="deleteSoOrigin()">Hapus Origin Ini</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Nama Asal / Origin</label>
+            <input type="text" id="fSoName" class="input" onchange="renameSoOrigin()" />
+          </div>
+          <div class="field">
+            <label>Pulau</label>
+            <select id="fSoIsland" onchange="updateSoField('island', this.value)">
+              <option value="Sumatera">Sumatera</option>
+              <option value="Jawa">Jawa</option>
+              <option value="Bali">Bali</option>
+              <option value="Flores">Flores</option>
+              <option value="Sulawesi">Sulawesi</option>
+              <option value="Papua">Papua</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Lokasi &amp; Ketinggian</label>
+            <input type="text" id="fSoLoc" class="input" onchange="updateSoField('loc', this.value)" />
+          </div>
+          <div class="field">
+            <label>Background Ciri Khas Daerah</label>
+            <select id="fSoBgImage" onchange="updateSoField('bgImage', this.value)">
+              <option value="assets/bg-aceh.svg">Aceh — Rumoh Aceh</option>
+              <option value="assets/bg-sumut.svg">Sumut — Rumah Bolon &amp; Toba</option>
+              <option value="assets/bg-jawa.jpg">Jawa — Pegunungan &amp; Kebun Kopi</option>
+              <option value="assets/bg-bali.jpg">Bali — Gunung Batur &amp; Pura</option>
+              <option value="assets/bg-flores.svg">Flores — Wae Rebo</option>
+              <option value="assets/bg-toraja.svg">Sulawesi — Tongkonan Toraja</option>
+              <option value="assets/bg-papua.svg">Papua — Lembah Baliem &amp; Honai</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 0 12px;">
+          <strong style="color:var(--gold); font-size:0.9rem;">Pilihan Proses &amp; Tasting Notes</strong>
+          <button class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;" onclick="addSoProcess()">+ Tambah Proses</button>
+        </div>
+        <div id="soProcessesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BLEND -->
+    <section id="tab-blend" class="editor-grid" style="display:none;">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <label class="mono" style="font-size:0.74rem; color:var(--ink-muted);">DAFTAR BLEND</label>
+          <button class="btn btn-gold" style="padding:5px 10px; font-size:0.75rem;" onclick="addBlend()">+ Tambah</button>
+        </div>
+        <div id="blendList"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 id="blendFormTitle">Edit Blend</h3>
+          <button class="btn btn-danger" onclick="deleteBlend()">Hapus Blend</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Nama Varian Blend</label>
+            <input type="text" id="fBlendName" class="input" onchange="renameBlend()" />
+          </div>
+          <div class="field">
+            <label>Level Roasting</label>
+            <input type="text" id="fBlendRoast" class="input" onchange="updateBlendField('roast', this.value)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Deskripsi / Komposisi</label>
+            <input type="text" id="fBlendSpecs" class="input" onchange="updateBlendField('specs', this.value)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Tasting Notes</label>
+            <input type="text" id="fBlendNotes" class="input" onchange="updateBlendField('notes', this.value)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KOPI REMPAH -->
+    <section id="tab-rempah" class="editor-grid" style="display:none;">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <label class="mono" style="font-size:0.74rem; color:var(--ink-muted);">DAFTAR KOPI REMPAH</label>
+          <button class="btn btn-gold" style="padding:5px 10px; font-size:0.75rem;" onclick="addRempah()">+ Tambah</button>
+        </div>
+        <div id="rempahList"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 id="rempahFormTitle">Edit Kopi Rempah</h3>
+          <button class="btn btn-danger" onclick="deleteRempah()">Hapus Varian</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Nama Varian</label>
+            <input type="text" id="fRempahName" class="input" onchange="renameRempah()" />
+          </div>
+          <div class="field">
+            <label>Deskripsi Singkat</label>
+            <input type="text" id="fRempahSpecs" class="input" onchange="updateRempahField('specs', this.value)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Khasiat</label>
+            <input type="text" id="fRempahBenefit" class="input" onchange="updateRempahField('benefit', this.value)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Komposisi / Tasting Notes</label>
+            <input type="text" id="fRempahNotes" class="input" onchange="updateRempahField('notes', this.value)" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const REPO_OWNER = 'aksarapenuhmakna-sudo';
+    const REPO_NAME = 'kafenesia-mockup';
+    const FILE_PATH = 'products.json';
+
+    let catalog = { singleOrigin: {}, blend: {}, rempah: {} };
+    let currentSoOrigin = '';
+    let currentBlend = '';
+    let currentRempah = '';
+
+    const islandBadgeMap = {
+      Sumatera: '#1C4E35',
+      Jawa: '#B45309',
+      Bali: '#0F766E',
+      Flores: '#9A3412',
+      Sulawesi: '#5B21B6',
+      Papua: '#3F6212'
+    };
+
+    function showStatus(msg, isOk) {
+      const box = document.getElementById('statusBox');
+      box.textContent = msg;
+      box.className = 'status-msg ' + (isOk ? 'ok' : 'err');
+    }
+
+    window.saveToken = function() {
+      const t = document.getElementById('ghToken').value.trim();
+      if (!t) return showStatus('Masukkan token terlebih dahulu.', false);
+      localStorage.setItem('kafenesia_gh_token', t);
+      showStatus('Token tersimpan aman di browser ini.', true);
+    };
+
+    window.switchTab = function(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-so').style.display = tab === 'so' ? 'grid' : 'none';
+      document.getElementById('tab-blend').style.display = tab === 'blend' ? 'grid' : 'none';
+      document.getElementById('tab-rempah').style.display = tab === 'rempah' ? 'grid' : 'none';
+    };
+
+    // --- SINGLE ORIGIN ---
+    function initSo() {
+      const sel = document.getElementById('edSoType');
+      sel.innerHTML = Object.keys(catalog.singleOrigin).map(t => `<option value="${t}">${t}</option>`).join('');
+      renderSoOriginList();
+    }
+
+    window.renderSoOriginList = function() {
+      const type = document.getElementById('edSoType').value;
+      const origins = Object.keys(catalog.singleOrigin[type] || {});
+      if (!origins.includes(currentSoOrigin)) currentSoOrigin = origins[0] || '';
+      document.getElementById('soOriginList').innerHTML = origins.map(o => `
+        <div class="list-item ${o === currentSoOrigin ? 'active' : ''}" onclick="selectSoOrigin('${o.replace(/'/g, "\\'")}')">
+          <span>${o}</span>
+          <small class="mono" style="font-size:0.7rem; opacity:0.75;">${catalog.singleOrigin[type][o].island}</small>
+        </div>
+      `).join('');
+      renderSoForm();
+    };
+
+    window.selectSoOrigin = function(o) {
+      currentSoOrigin = o;
+      renderSoOriginList();
+    };
+
+    function renderSoForm() {
+      const type = document.getElementById('edSoType').value;
+      const item = (catalog.singleOrigin[type] || {})[currentSoOrigin];
+      if (!item) return;
+      document.getElementById('soFormTitle').textContent = `${type} — ${currentSoOrigin}`;
+      document.getElementById('fSoName').value = currentSoOrigin;
+      document.getElementById('fSoIsland').value = item.island || 'Jawa';
+      document.getElementById('fSoLoc').value = item.loc || '';
+      document.getElementById('fSoBgImage').value = item.bgImage || 'assets/bg-jawa.jpg';
+
+      const procs = Object.keys(item.processes || {});
+      document.getElementById('soProcessesList').innerHTML = procs.map(p => `
+        <div class="proc-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:0.9rem;">Proses: ${p}</strong>
+            <button class="btn btn-danger" onclick="deleteSoProcess('${p.replace(/'/g, "\\'")}')">Hapus</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="field">
+              <label>Level Roasting</label>
+              <input type="text" class="input" value="${item.processes[p].roast || ''}" onchange="updateSoProcess('${p.replace(/'/g, "\\'")}', 'roast', this.value)" />
+            </div>
+            <div class="field">
+              <label>Tasting Notes</label>
+              <input type="text" class="input" value="${item.processes[p].notes || ''}" onchange="updateSoProcess('${p.replace(/'/g, "\\'")}', 'notes', this.value)" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateSoField = function(key, val) {
+      const type = document.getElementById('edSoType').value;
+      const item = catalog.singleOrigin[type][currentSoOrigin];
+      item[key] = val;
+      if (key === 'island') item.badge = islandBadgeMap[val] || '#1C4E35';
+      renderSoOriginList();
+    };
+
+    window.renameSoOrigin = function() {
+      const type = document.getElementById('edSoType').value;
+      const newName = document.getElementById('fSoName').value.trim();
+      if (!newName || newName === currentSoOrigin) return;
+      catalog.singleOrigin[type][newName] = catalog.singleOrigin[type][currentSoOrigin];
+      delete catalog.singleOrigin[type][currentSoOrigin];
+      currentSoOrigin = newName;
+      renderSoOriginList();
+    };
+
+    window.addSoOrigin = function() {
+      const type = document.getElementById('edSoType').value;
+      const name = prompt(`Masukkan nama origin baru untuk ${type}:`);
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      catalog.singleOrigin[type][clean] = {
+        island: "Jawa",
+        loc: "Indonesia",
+        bgImage: "assets/bg-jawa.jpg",
+        bg: "linear-gradient(145deg, #1D3523 0%, #4D2C16 100%)",
+        badge: "#B45309",
+        processes: {
+          "Fullwash": { roast: "Medium", notes: "Clean, Balanced, Sweet" }
+        }
+      };
+      currentSoOrigin = clean;
+      renderSoOriginList();
+    };
+
+    window.deleteSoOrigin = function() {
+      const type = document.getElementById('edSoType').value;
+      if (!confirm(`Hapus ${currentSoOrigin}?`)) return;
+      delete catalog.singleOrigin[type][currentSoOrigin];
+      currentSoOrigin = '';
+      renderSoOriginList();
+    };
+
+    window.addSoProcess = function() {
+      const type = document.getElementById('edSoType').value;
+      const proc = prompt('Nama proses baru (mis. Honey / Natural / Wine):');
+      if (!proc || !proc.trim()) return;
+      catalog.singleOrigin[type][currentSoOrigin].processes[proc.trim()] = {
+        roast: "Medium",
+        notes: "Sweet, Clean, Balanced"
+      };
+      renderSoForm();
+    };
+
+    window.updateSoProcess = function(proc, field, val) {
+      const type = document.getElementById('edSoType').value;
+      catalog.singleOrigin[type][currentSoOrigin].processes[proc][field] = val;
+    };
+
+    window.deleteSoProcess = function(proc) {
+      const type = document.getElementById('edSoType').value;
+      delete catalog.singleOrigin[type][currentSoOrigin].processes[proc];
+      renderSoForm();
+    };
+
+    // --- BLEND ---
+    function renderBlendList() {
+      const keys = Object.keys(catalog.blend || {});
+      if (!keys.includes(currentBlend)) currentBlend = keys[0] || '';
+      document.getElementById('blendList').innerHTML = keys.map(k => `
+        <div class="list-item ${k === currentBlend ? 'active' : ''}" onclick="selectBlend('${k.replace(/'/g, "\\'")}')">
+          <span>${k}</span>
+        </div>
+      `).join('');
+      const b = catalog.blend[currentBlend];
+      if (!b) return;
+      document.getElementById('blendFormTitle').textContent = currentBlend;
+      document.getElementById('fBlendName').value = currentBlend;
+      document.getElementById('fBlendRoast').value = b.roast || '';
+      document.getElementById('fBlendSpecs').value = b.specs || '';
+      document.getElementById('fBlendNotes').value = b.notes || '';
+    }
+
+    window.selectBlend = function(k) { currentBlend = k; renderBlendList(); };
+    window.updateBlendField = function(field, val) { catalog.blend[currentBlend][field] = val; };
+    window.renameBlend = function() {
+      const n = document.getElementById('fBlendName').value.trim();
+      if (!n || n === currentBlend) return;
+      catalog.blend[n] = catalog.blend[currentBlend];
+      delete catalog.blend[currentBlend];
+      currentBlend = n;
+      renderBlendList();
+    };
+    window.addBlend = function() {
+      const n = prompt('Nama varian Blend baru:');
+      if (!n || !n.trim()) return;
+      catalog.blend[n.trim()] = {
+        bgImage: "assets/bg-blend.svg",
+        bg: "linear-gradient(145deg, #2D1518 0%, #143624 100%)",
+        roast: "Medium to Dark",
+        specs: "House Blend Kafenesia",
+        notes: "Chocolate, Caramel, Rich Crema"
+      };
+      currentBlend = n.trim();
+      renderBlendList();
+    };
+    window.deleteBlend = function() {
+      if (!confirm(`Hapus ${currentBlend}?`)) return;
+      delete catalog.blend[currentBlend];
+      currentBlend = '';
+      renderBlendList();
+    };
+
+    // --- REMPAH ---
+    function renderRempahList() {
+      const keys = Object.keys(catalog.rempah || {});
+      if (!keys.includes(currentRempah)) currentRempah = keys[0] || '';
+      document.getElementById('rempahList').innerHTML = keys.map(k => `
+        <div class="list-item ${k === currentRempah ? 'active' : ''}" onclick="selectRempah('${k.replace(/'/g, "\\'")}')">
+          <span>${k}</span>
+        </div>
+      `).join('');
+      const r = catalog.rempah[currentRempah];
+      if (!r) return;
+      document.getElementById('rempahFormTitle').textContent = currentRempah;
+      document.getElementById('fRempahName').value = currentRempah;
+      document.getElementById('fRempahSpecs').value = r.specs || '';
+      document.getElementById('fRempahBenefit').value = r.benefit || '';
+      document.getElementById('fRempahNotes').value = r.notes || '';
+    }
+
+    window.selectRempah = function(k) { currentRempah = k; renderRempahList(); };
+    window.updateRempahField = function(field, val) { catalog.rempah[currentRempah][field] = val; };
+    window.renameRempah = function() {
+      const n = document.getElementById('fRempahName').value.trim();
+      if (!n || n === currentRempah) return;
+      catalog.rempah[n] = catalog.rempah[currentRempah];
+      delete catalog.rempah[currentRempah];
+      currentRempah = n;
+      renderRempahList();
+    };
+    window.addRempah = function() {
+      const n = prompt('Nama varian Kopi Rempah baru:');
+      if (!n || !n.trim()) return;
+      catalog.rempah[n.trim()] = {
+        bgImage: "assets/bg-rempah.svg",
+        bg: "linear-gradient(145deg, #472112 0%, #173B28 100%)",
+        specs: "Racikan Tradisional Nusantara",
+        benefit: "Stamina & menghangatkan tubuh",
+        notes: "Kayumanis, Jahe, Cengkeh, Kapulaga"
+      };
+      currentRempah = n.trim();
+      renderRempahList();
+    };
+    window.deleteRempah = function() {
+      if (!confirm(`Hapus ${currentRempah}?`)) return;
+      delete catalog.rempah[currentRempah];
+      currentRempah = '';
+      renderRempahList();
+    };
+
+    // --- EXPORT & GITHUB PUBLISH ---
+    window.downloadJson = function() {
+      const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'products.json';
+      a.click();
+      showStatus('File products.json berhasil didownload.', true);
+    };
+
+    window.publishToGitHub = async function() {
+      const token = document.getElementById('ghToken').value.trim() || localStorage.getItem('kafenesia_gh_token');
+      if (!token) {
+        showStatus('Masukkan GitHub Personal Access Token terlebih dahulu (atau gunakan tombol Download products.json).', false);
+        return;
+      }
+      showStatus('Sedang mengirim perubahan ke GitHub...', true);
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        let sha = undefined;
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          sha = fileData.sha;
+        }
+        const jsonStr = JSON.stringify(catalog, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Update katalog produk via Editor Kafenesia',
+            content: contentB64,
+            sha
+          })
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json();
+          throw new Error(err.message || 'Gagal menyimpan ke GitHub');
+        }
+        showStatus('Berhasil! products.json sudah terupdate di GitHub. Website kafenesia.id akan ikut berubah dalam ±1 menit.', true);
+      } catch (e) {
+        showStatus('Gagal publish: ' + e.message, false);
+      }
+    };
+
+    // Init
+    const savedToken = localStorage.getItem('kafenesia_gh_token');
+    if (savedToken) document.getElementById('ghToken').value = savedToken;
+
+    fetch('products.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        catalog = data;
+        initSo();
+        renderBlendList();
+        renderRempahList();
+      })
+      .catch(() => {
+        showStatus('Gagal memuat products.json (buka editor ini melalui https://kafenesia.id/editor.html atau server lokal).', false);
+      });
+  </script>
+</body>
+</html>
