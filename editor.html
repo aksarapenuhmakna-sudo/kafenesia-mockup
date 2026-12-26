@@ -287,9 +287,8 @@
 
     <!-- Category Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('so', this)">1. Single Origin</button>
-      <button class="tab-btn" onclick="switchTab('blend', this)">2. Blend</button>
-      <button class="tab-btn" onclick="switchTab('rempah', this)">3. Kopi Rempah</button>
+      <button class="tab-btn active" onclick="switchTab('so', this)">1–3. Arabika / Robusta / Liberika</button>
+      <button class="tab-btn" onclick="switchTab('blend', this)">4. Blend (Espresso, Premium, Kopi Rempah)</button>
     </div>
 
     <!-- TAB 1: SINGLE ORIGIN -->
@@ -385,6 +384,14 @@
           <div class="field" style="grid-column:span 2;">
             <label>Tasting Notes</label>
             <input type="text" id="fBlendNotes" class="input" onchange="updateBlendField('notes', this.value)" />
+          </div>
+          <div class="field">
+            <label>Harga 250gr (opsional)</label>
+            <input type="text" id="fBlendPrice250" class="input" placeholder="mis. Rp 45.000" onchange="updateBlendField('price250', this.value)" />
+          </div>
+          <div class="field">
+            <label>Harga 1kg (opsional)</label>
+            <input type="text" id="fBlendPrice1kg" class="input" placeholder="mis. Rp 160.000" onchange="updateBlendField('price1kg', this.value)" />
           </div>
         </div>
       </div>
@@ -518,6 +525,14 @@
               <label>Tasting Notes</label>
               <input type="text" class="input" value="${item.processes[p].notes || ''}" onchange="updateSoProcess('${p.replace(/'/g, "\\'")}', 'notes', this.value)" />
             </div>
+            <div class="field">
+              <label>Harga 250gr (opsional)</label>
+              <input type="text" class="input" placeholder="mis. Rp 55.000" value="${item.processes[p].price250 || ''}" onchange="updateSoProcess('${p.replace(/'/g, "\\'")}', 'price250', this.value)" />
+            </div>
+            <div class="field">
+              <label>Harga 1kg (opsional)</label>
+              <input type="text" class="input" placeholder="mis. Rp 195.000" value="${item.processes[p].price1kg || ''}" onchange="updateSoProcess('${p.replace(/'/g, "\\'")}', 'price1kg', this.value)" />
+            </div>
           </div>
         </div>
       `).join('');
@@ -606,6 +621,8 @@
       document.getElementById('fBlendRoast').value = b.roast || '';
       document.getElementById('fBlendSpecs').value = b.specs || '';
       document.getElementById('fBlendNotes').value = b.notes || '';
+      document.getElementById('fBlendPrice250').value = b.price250 || '';
+      document.getElementById('fBlendPrice1kg').value = b.price1kg || '';
     }
 
     window.selectBlend = function(k) { currentBlend = k; renderBlendList(); };

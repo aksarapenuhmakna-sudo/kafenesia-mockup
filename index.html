@@ -500,11 +500,11 @@
     }
     .search-input::placeholder { color: #8FA899; }
 
-    /* 3-Card Interactive Catalog Grid */
+    /* 4-Card Interactive Catalog Grid */
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
       align-items: stretch;
     }
     .product-card {
@@ -984,20 +984,20 @@
   <!-- Category Quick Strip -->
   <div class="category-strip">
     <div class="container cat-grid">
-      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Single Origin')">
-        Single Origin <small>Arabika • Robusta • Liberika/Excelsa</small>
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Arabika')">
+        1. Arabika <small>10 Daerah Nusantara</small>
       </a>
-      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Blend', 'Blend Premium')">
-        House Blends <small>Blend Premium &amp; Blend Espresso</small>
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Robusta')">
+        2. Robusta <small>10 Daerah Nusantara</small>
       </a>
-      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Kopi Rempah')">
-        Kopi Rempah <small>Signature 250gr</small>
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Liberika')">
+        3. Liberika / Excelsa <small>Eksotis Nusantara</small>
+      </a>
+      <a href="#katalog" class="cat-item" onclick="quickSelectCard('Blend')">
+        4. Blend <small>Espresso • Premium • Rempah</small>
       </a>
       <a href="#b2b" class="cat-item">
-        Green Beans <small>Raw Coffee Supply</small>
-      </a>
-      <a href="#b2b" class="cat-item">
-        Cafe &amp; Booth <small>Partner &amp; Coffee Bike</small>
+        Green Beans &amp; B2B <small>Cafe • Booth • Coffee Bike</small>
       </a>
     </div>
   </div>
@@ -1051,86 +1051,147 @@
     </div>
   </section>
 
-  <!-- Shop Catalog: 3 Interactive Cards -->
+  <!-- Shop Catalog: 4 Interactive Cards -->
   <section id="katalog" class="section">
     <div class="container">
       <div class="section-header">
         <div>
           <span class="eyebrow">Explore Our Coffees</span>
-          <h2>3 Kategori Kopi Kafenesia</h2>
+          <h2>4 Jenis Kopi Kafenesia</h2>
         </div>
-        <p>Pilih jenis, asal, dan proses pada masing-masing kartu di bawah — profil rasa dan nuansa warna kartu akan otomatis menyesuaikan karakter kopi pilihan Anda.</p>
+        <p>Pilih daerah dan proses pada masing-masing dari 4 jenis kopi di bawah — foto, background daerah, dan profil rasa akan otomatis menyesuaikan.</p>
       </div>
 
       <div class="product-grid" id="productGrid">
-        <!-- CARD 1: SINGLE ORIGIN -->
-        <article class="product-card" id="card-so">
-          <div class="product-img-wrap" id="soImgWrap" style="background-image:url('assets/bg-aceh.svg');">
-            <img id="soImg" class="is-250g" src="assets/pack-250g.png" alt="Single Origin Kafenesia" />
-            <span id="soPackLabel" class="pouch-label-overlay pos-250g">Arabika Gayo</span>
-            <span class="origin-badge" id="soIslandBadge" style="background:#1C4E35;">Sumatera</span>
-            <span class="type-badge" id="soTypeBadge">Arabika</span>
+        <!-- CARD 1: ARABIKA -->
+        <article class="product-card" id="card-arabika">
+          <div class="product-img-wrap" id="arabikaImgWrap" style="padding:0; background:#1A120C;">
+            <img id="arabikaImg" class="is-250g" src="assets/arabika-gayo.jpg" alt="Arabika Kafenesia" style="width:100%; height:100%; object-fit:cover; transform:none;" />
+            <span id="arabikaPackLabel" class="pouch-label-overlay pos-250g" style="display:none;">Gayo</span>
+            <span class="origin-badge" id="arabikaIslandBadge" style="background:#1C4E35;">Sumatera</span>
+            <span class="type-badge">Arabika</span>
           </div>
           <div class="product-body">
-            <div class="product-cat-label">1. Single Origin</div>
-            <div class="product-title" id="soTitle">Arabika Gayo — Fullwash</div>
+            <div class="product-cat-label">1. Arabika</div>
+            <div class="product-title" id="arabikaTitle">Arabika Gayo — Fullwash</div>
 
             <div class="selector-stack">
               <div class="selector-row">
-                <span class="selector-label">Jenis</span>
-                <select class="card-select" id="soType">
-                  <option value="Arabika">Arabika</option>
-                  <option value="Robusta">Robusta</option>
-                  <option value="Liberika / Excelsa">Liberika / Excelsa</option>
-                </select>
-              </div>
-              <div class="selector-row">
-                <span class="selector-label">Asal</span>
-                <select class="card-select" id="soOrigin"></select>
+                <span class="selector-label">Daerah</span>
+                <select class="card-select" id="arabikaOrigin"></select>
               </div>
               <div class="selector-row">
                 <span class="selector-label">Proses</span>
-                <select class="card-select" id="soProcess"></select>
+                <select class="card-select" id="arabikaProcess"></select>
               </div>
             </div>
 
-            <div class="product-notes" id="soNotes">Citrus, Black Cherry, Chocolate, Clean</div>
-            <div class="product-specs" id="soSpecs">📍 Aceh Tengah (1800 mdpl)<br />🔥 Roast: Medium</div>
+            <div class="product-notes" id="arabikaNotes">Spices, Floral, Caramel, Choco, Grape, Citrus, Clean</div>
+            <div class="product-specs" id="arabikaSpecs">📍 Ds. Pucuk Deku, Bies, Aceh Tengah (1800 mdpl)<br />🔥 Roast: Medium</div>
 
             <div class="card-actions">
               <div class="variant-row">
-                <button class="size-opt active" onclick="setCardSize('so', '250g', this)">250g</button>
-                <button class="size-opt" onclick="setCardSize('so', '1kg', this)">1kg</button>
+                <button class="size-opt active" onclick="setCardSize('arabika', '250g', this)">250g</button>
+                <button class="size-opt" onclick="setCardSize('arabika', '1kg', this)">1kg</button>
               </div>
-              <button class="add-btn" onclick="addCardToCart('so')">Add to Bag</button>
+              <button class="add-btn" onclick="addCardToCart('arabika')">Add to Bag</button>
             </div>
           </div>
         </article>
 
-        <!-- CARD 2: BLEND -->
-        <article class="product-card" id="card-blend" style="background:linear-gradient(145deg, #2D1518 0%, #143624 100%);">
-          <div class="product-img-wrap" id="blendImgWrap" style="background-image:url('assets/bg-blend.svg');">
-            <img id="blendImg" class="is-1kg" src="assets/pack-1kg.png" alt="Blend Kafenesia" />
-            <span id="blendPackLabel" class="pouch-label-overlay pos-1kg">Blend Premium</span>
-            <span class="origin-badge" style="background:#D42720;">House Blend</span>
-            <span class="type-badge" id="blendTypeBadge">1kg Ready</span>
+        <!-- CARD 2: ROBUSTA -->
+        <article class="product-card" id="card-robusta">
+          <div class="product-img-wrap" id="robustaImgWrap" style="background-image:url('assets/bg-aceh.svg');">
+            <img id="robustaImg" class="is-1kg" src="assets/pack-1kg.png" alt="Robusta Kafenesia" />
+            <span id="robustaPackLabel" class="pouch-label-overlay pos-1kg">Gayo</span>
+            <span class="origin-badge" id="robustaIslandBadge" style="background:#1C4E35;">Sumatera</span>
+            <span class="type-badge">Robusta</span>
           </div>
           <div class="product-body">
-            <div class="product-cat-label">2. Blend</div>
-            <div class="product-title" id="blendTitle">Blend Premium</div>
+            <div class="product-cat-label">2. Robusta</div>
+            <div class="product-title" id="robustaTitle">Robusta Gayo</div>
+
+            <div class="selector-stack">
+              <div class="selector-row">
+                <span class="selector-label">Daerah</span>
+                <select class="card-select" id="robustaOrigin"></select>
+              </div>
+              <div class="selector-row">
+                <span class="selector-label">Proses</span>
+                <select class="card-select" id="robustaProcess"></select>
+              </div>
+            </div>
+
+            <div class="product-notes" id="robustaNotes">Bold Body, Dark Cocoa, Nutty</div>
+            <div class="product-specs" id="robustaSpecs">📍 Dataran Tinggi Gayo, Aceh<br />🔥 Roast: Medium to Dark</div>
+
+            <div class="card-actions">
+              <div class="variant-row">
+                <button class="size-opt" onclick="setCardSize('robusta', '250g', this)">250g</button>
+                <button class="size-opt active" onclick="setCardSize('robusta', '1kg', this)">1kg</button>
+              </div>
+              <button class="add-btn" onclick="addCardToCart('robusta')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: LIBERIKA / EXCELSA -->
+        <article class="product-card" id="card-liberika">
+          <div class="product-img-wrap" id="liberikaImgWrap" style="background-image:url('assets/bg-jawa.jpg');">
+            <img id="liberikaImg" class="is-250g" src="assets/pack-250g.png" alt="Liberika Excelsa Kafenesia" />
+            <span id="liberikaPackLabel" class="pouch-label-overlay pos-250g">Liberika</span>
+            <span class="origin-badge" id="liberikaIslandBadge" style="background:#3F6212;">Jawa</span>
+            <span class="type-badge">Liberika / Excelsa</span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat-label">3. Liberika / Excelsa</div>
+            <div class="product-title" id="liberikaTitle">Liberika / Excelsa Nusantara</div>
+
+            <div class="selector-stack">
+              <div class="selector-row">
+                <span class="selector-label">Daerah</span>
+                <select class="card-select" id="liberikaOrigin"></select>
+              </div>
+              <div class="selector-row">
+                <span class="selector-label">Proses</span>
+                <select class="card-select" id="liberikaProcess"></select>
+              </div>
+            </div>
+
+            <div class="product-notes" id="liberikaNotes">Jackfruit Aroma, Woody, Sweet Berry</div>
+            <div class="product-specs" id="liberikaSpecs">📍 Wonosalam &amp; Dataran Rendah Nusantara<br />🔥 Roast: Medium</div>
+
+            <div class="card-actions">
+              <div class="variant-row">
+                <button class="size-opt active" onclick="setCardSize('liberika', '250g', this)">250g</button>
+                <button class="size-opt" onclick="setCardSize('liberika', '1kg', this)">1kg</button>
+              </div>
+              <button class="add-btn" onclick="addCardToCart('liberika')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 4: BLEND (ESPRESSO, PREMIUM, KOPI REMPAH) -->
+        <article class="product-card" id="card-blend" style="background:linear-gradient(145deg, #3B1212 0%, #11291D 100%);">
+          <div class="product-img-wrap" id="blendImgWrap" style="background-image:url('assets/bg-blend.svg');">
+            <img id="blendImg" class="is-1kg" src="assets/pack-1kg.png" alt="Blend Kafenesia" />
+            <span id="blendPackLabel" class="pouch-label-overlay pos-1kg">Blend Espresso</span>
+            <span class="origin-badge" style="background:#D42720;">Signature Blend</span>
+            <span class="type-badge" id="blendTypeBadge">Blend</span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat-label">4. Blend</div>
+            <div class="product-title" id="blendTitle">Blend Espresso</div>
 
             <div class="selector-stack">
               <div class="selector-row">
                 <span class="selector-label">Varian</span>
-                <select class="card-select" id="blendVariant">
-                  <option value="Blend Premium">Blend Premium</option>
-                  <option value="Blend Espresso">Blend Espresso</option>
-                </select>
+                <select class="card-select" id="blendVariant"></select>
               </div>
             </div>
 
-            <div class="product-notes" id="blendNotes">Thick Crema, Dark Chocolate, Caramel</div>
-            <div class="product-specs" id="blendSpecs">📍 House Blend Kafenesia (Arabika &amp; Robusta)<br />🔥 Roast: Medium to Dark</div>
+            <div class="product-notes" id="blendNotes">Bold Body, Intense Dark Cocoa, Rich Crema</div>
+            <div class="product-specs" id="blendSpecs">📍 Commercial Espresso Blend (High Body)<br />🔥 Roast: Italian / Dark</div>
 
             <div class="card-actions">
               <div class="variant-row">
@@ -1138,40 +1199,6 @@
                 <button class="size-opt active" onclick="setCardSize('blend', '1kg', this)">1kg</button>
               </div>
               <button class="add-btn" onclick="addCardToCart('blend')">Add to Bag</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 3: KOPI REMPAH -->
-        <article class="product-card" id="card-rempah" style="background:linear-gradient(145deg, #472112 0%, #173B28 100%);">
-          <div class="product-img-wrap" id="rempahImgWrap" style="padding:0; background:#1A120C;">
-            <img id="rempahImg" class="is-250g" src="assets/kopi-rempah.jpg" alt="Kopi Rempah Kafenesia" style="width:100%; height:100%; object-fit:cover; object-position:center 38%; transform:none;" />
-            <span id="rempahPackLabel" class="pouch-label-overlay pos-250g" style="display:none;">Kopi Rempah</span>
-            <span class="origin-badge" style="background:#B45309;">Signature</span>
-            <span class="type-badge">Herbal Coffee</span>
-          </div>
-          <div class="product-body">
-            <div class="product-cat-label">3. Kopi Rempah</div>
-            <div class="product-title">Kopi Rempah Kafenesia</div>
-
-            <div class="selector-stack">
-              <div class="selector-row">
-                <span class="selector-label">Varian</span>
-                <select class="card-select" id="rempahVariant">
-                  <option value="Kopi Rempah Original">Kopi Rempah Original</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="product-notes" id="rempahNotes">Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan</div>
-            <div class="product-specs" id="rempahSpecs">📍 Racikan Tradisional Nusantara<br />✨ Khasiat: Stamina &amp; menghangatkan tubuh</div>
-
-            <div class="card-actions">
-              <div class="variant-row">
-                <button class="size-opt active" onclick="setCardSize('rempah', '250g', this)">250g</button>
-                <button class="size-opt" onclick="setCardSize('rempah', '1kg', this)">1kg</button>
-              </div>
-              <button class="add-btn" onclick="addCardToCart('rempah')">Add to Bag</button>
             </div>
           </div>
         </article>
@@ -1279,10 +1306,10 @@
         <div>
           <h4>Shop</h4>
           <ul>
-            <li><a href="#katalog" onclick="quickSelectCard('Single Origin')">Single Origin</a></li>
-            <li><a href="#katalog" onclick="quickSelectCard('Blend', 'Blend Premium')">Blend (Premium &amp; Espresso)</a></li>
-            <li><a href="#katalog" onclick="quickSelectCard('Kopi Rempah')">Kopi Rempah 250gr</a></li>
-            <li><a href="#b2b">Green Beans</a></li>
+            <li><a href="#katalog" onclick="quickSelectCard('Arabika')">1. Arabika</a></li>
+            <li><a href="#katalog" onclick="quickSelectCard('Robusta')">2. Robusta</a></li>
+            <li><a href="#katalog" onclick="quickSelectCard('Liberika')">3. Liberika / Excelsa</a></li>
+            <li><a href="#katalog" onclick="quickSelectCard('Blend')">4. Blend &amp; Kopi Rempah</a></li>
           </ul>
         </div>
         <div>
@@ -1572,41 +1599,12 @@
       }
     };
 
-    const cardSizes = { so: '250g', blend: '1kg', rempah: '250g' };
+    const cardSizes = { arabika: '250g', robusta: '1kg', liberika: '250g', blend: '1kg' };
     const cart = [];
 
     function getPackImg(size) {
       return size === '1kg' ? 'assets/pack-1kg.png' : 'assets/pack-250g.png';
     }
-
-    // Populate Single Origin Origin & Process
-    function updateSoOrigins() {
-      const type = document.getElementById('soType').value;
-      const originSelect = document.getElementById('soOrigin');
-      const origins = Object.keys(singleOriginData[type]);
-      originSelect.innerHTML = origins.map(o => `<option value="${o}">${o}</option>`).join('');
-      updateSoProcesses();
-    }
-
-    function updateSoProcesses() {
-      const type = document.getElementById('soType').value;
-      const origin = document.getElementById('soOrigin').value;
-      const procSelect = document.getElementById('soProcess');
-      const item = singleOriginData[type][origin];
-      const procs = Object.keys(item.processes);
-      procSelect.innerHTML = procs.map(p => `<option value="${p}">${p}</option>`).join('');
-      renderSoProfile();
-    }
-
-    let rempahData = {
-      "Kopi Rempah Original": {
-        bgImage: "assets/bg-rempah.svg",
-        bg: "linear-gradient(145deg, #472112 0%, #173B28 100%)",
-        specs: "Racikan Tradisional Nusantara",
-        benefit: "Stamina & menghangatkan tubuh",
-        notes: "Kayumanis, Jahe, Cengkeh, Kapulaga, Bunga Lawang, Jintan"
-      }
-    };
 
     function getOriginBgImage(island, origin, item) {
       if (item && item.bgImage) return item.bgImage;
@@ -1614,55 +1612,88 @@
       if (island === 'Sumatera') return 'assets/bg-sumut.jpg';
       if (island === 'Jawa') return 'assets/bg-jawa.jpg';
       if (island === 'Bali') return 'assets/bg-bali.jpg';
-      if (island === 'Flores') return 'assets/bg-flores.jpg';
+      if (island === 'Flores' || origin === 'Bajawa') return 'assets/bg-flores.jpg';
       if (island === 'Sulawesi') return 'assets/bg-toraja.jpg';
       if (island === 'Papua') return 'assets/bg-papua.svg';
       return 'assets/bg-aceh.svg';
     }
 
-    function renderSoProfile() {
-      const type = document.getElementById('soType').value;
-      const origin = document.getElementById('soOrigin').value;
-      const proc = document.getElementById('soProcess').value;
-      const item = singleOriginData[type][origin];
-      const prof = item.processes[proc];
+    const typeKeyMap = {
+      arabika: 'Arabika',
+      robusta: 'Robusta',
+      liberika: 'Liberika / Excelsa'
+    };
 
-      const soCard = document.getElementById('card-so');
-      const soWrap = document.getElementById('soImgWrap');
-      const soImg = document.getElementById('soImg');
-      const soLabel = document.getElementById('soPackLabel');
+    function updateOriginList(cardKey) {
+      const typeName = typeKeyMap[cardKey];
+      const originSel = document.getElementById(`${cardKey}Origin`);
+      const origins = Object.keys(singleOriginData[typeName] || {});
+      originSel.innerHTML = origins.map(o => `<option value="${o}">${o}</option>`).join('');
+      updateProcessList(cardKey);
+    }
 
-      soCard.style.background = item.bg;
-      document.getElementById('soIslandBadge').textContent = item.island;
-      document.getElementById('soIslandBadge').style.background = item.badge;
-      document.getElementById('soTypeBadge').textContent = type;
-      document.getElementById('soTitle').textContent = `${type} ${origin} — ${proc}`;
-      soLabel.textContent = `${origin}`;
-      document.getElementById('soNotes').textContent = prof.notes;
-      document.getElementById('soSpecs').innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast}`;
+    function updateProcessList(cardKey) {
+      const typeName = typeKeyMap[cardKey];
+      const origin = document.getElementById(`${cardKey}Origin`).value;
+      const procSel = document.getElementById(`${cardKey}Process`);
+      const item = (singleOriginData[typeName] || {})[origin];
+      if (!item) return;
+      const procs = Object.keys(item.processes || {});
+      procSel.innerHTML = procs.map(p => `<option value="${p}">${p}</option>`).join('');
+      renderCoffeeCard(cardKey);
+    }
 
-      if (type === 'Arabika' && origin === 'Gayo') {
-        soWrap.style.padding = '0';
-        soWrap.style.backgroundImage = 'none';
-        soImg.src = 'assets/arabika-gayo.jpg';
-        soImg.style.width = '100%';
-        soImg.style.height = '100%';
-        soImg.style.objectFit = 'cover';
-        soImg.style.objectPosition = 'center';
-        soImg.style.transform = 'none';
-        soLabel.style.display = 'none';
+    function renderCoffeeCard(cardKey) {
+      const typeName = typeKeyMap[cardKey];
+      const origin = document.getElementById(`${cardKey}Origin`).value;
+      const proc = document.getElementById(`${cardKey}Process`).value;
+      const item = (singleOriginData[typeName] || {})[origin];
+      if (!item) return;
+      const prof = (item.processes || {})[proc] || {};
+
+      const card = document.getElementById(`card-${cardKey}`);
+      const wrap = document.getElementById(`${cardKey}ImgWrap`);
+      const img = document.getElementById(`${cardKey}Img`);
+      const label = document.getElementById(`${cardKey}PackLabel`);
+
+      card.style.background = item.bg || 'var(--card-white)';
+      document.getElementById(`${cardKey}IslandBadge`).textContent = item.island;
+      document.getElementById(`${cardKey}IslandBadge`).style.background = item.badge || '#1C4E35';
+
+      const titlePrefix = cardKey === 'liberika' ? 'Liberika / Excelsa' : typeName;
+      document.getElementById(`${cardKey}Title`).textContent = `${titlePrefix} ${origin} — ${proc}`;
+      label.textContent = origin;
+      document.getElementById(`${cardKey}Notes`).textContent = prof.notes || '';
+
+      const sz = cardSizes[cardKey];
+      const price = sz === '1kg' ? prof.price1kg : prof.price250;
+      const priceLine = price ? `<br />💰 Harga (${sz}): <strong style="color:var(--gold);">${price}</strong>` : '';
+      document.getElementById(`${cardKey}Specs`).innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast || 'Medium'}${priceLine}`;
+
+      if (cardKey === 'arabika' && origin === 'Gayo') {
+        wrap.style.padding = '0';
+        wrap.style.backgroundImage = 'none';
+        img.src = 'assets/arabika-gayo.jpg';
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.objectPosition = 'center';
+        img.style.transform = 'none';
+        label.style.display = 'none';
       } else {
-        soWrap.style.padding = '26px 20px 14px';
-        soWrap.style.backgroundImage = `url('${getOriginBgImage(item.island, origin, item)}')`;
-        soImg.src = getPackImg(cardSizes.so);
-        soImg.style.width = '78%';
-        soImg.style.height = '84%';
-        soImg.style.objectFit = 'contain';
-        soImg.style.objectPosition = 'center';
-        soImg.style.transform = '';
-        soImg.classList.remove('is-1kg', 'is-250g');
-        soImg.classList.add(cardSizes.so === '1kg' ? 'is-1kg' : 'is-250g');
-        soLabel.style.display = 'block';
+        wrap.style.padding = '26px 20px 14px';
+        wrap.style.backgroundImage = `url('${getOriginBgImage(item.island, origin, item)}')`;
+        img.src = getPackImg(sz);
+        img.style.width = '78%';
+        img.style.height = '84%';
+        img.style.objectFit = 'contain';
+        img.style.objectPosition = 'center';
+        img.style.transform = '';
+        img.classList.remove('is-1kg', 'is-250g');
+        img.classList.add(sz === '1kg' ? 'is-1kg' : 'is-250g');
+        label.style.display = 'block';
+        label.classList.remove('pos-1kg', 'pos-250g');
+        label.classList.add(sz === '1kg' ? 'pos-1kg' : 'pos-250g');
       }
     }
 
@@ -1670,95 +1701,65 @@
       const variant = document.getElementById('blendVariant').value;
       const b = blendData[variant];
       if (!b) return;
-      document.getElementById('card-blend').style.background = b.bg || 'linear-gradient(145deg, #2D1518 0%, #143624 100%)';
-      if (b.bgImage) document.getElementById('blendImgWrap').style.backgroundImage = `url('${b.bgImage}')`;
+      const card = document.getElementById('card-blend');
+      const wrap = document.getElementById('blendImgWrap');
+      const img = document.getElementById('blendImg');
+      const label = document.getElementById('blendPackLabel');
+
+      card.style.background = b.bg || 'linear-gradient(145deg, #2D1518 0%, #143624 100%)';
       document.getElementById('blendTitle').textContent = variant;
-      document.getElementById('blendPackLabel').textContent = variant;
       document.getElementById('blendNotes').textContent = b.notes;
-      document.getElementById('blendSpecs').innerHTML = `📍 ${b.specs}<br />🔥 Roast: ${b.roast}`;
-    }
+      const sz = cardSizes.blend;
+      const price = sz === '1kg' ? b.price1kg : b.price250;
+      const priceLine = price ? `<br />💰 Harga (${sz}): <strong style="color:var(--gold);">${price}</strong>` : '';
+      document.getElementById('blendSpecs').innerHTML = `📍 ${b.specs}<br />🔥 Roast: ${b.roast}${priceLine}`;
 
-    function renderRempahProfile() {
-      const variant = document.getElementById('rempahVariant').value;
-      const r = rempahData[variant];
-      if (!r) return;
-      document.getElementById('card-rempah').style.background = r.bg || 'linear-gradient(145deg, #472112 0%, #173B28 100%)';
-      if (r.bgImage) document.getElementById('rempahImgWrap').style.backgroundImage = `url('${r.bgImage}')`;
-      document.getElementById('rempahPackLabel').textContent = variant.replace(' Original', '');
-      document.getElementById('rempahNotes').textContent = r.notes;
-      document.getElementById('rempahSpecs').innerHTML = `📍 ${r.specs}<br />✨ Khasiat: ${r.benefit}`;
-    }
-
-    function populateAllCatalogSelectors() {
-      const soTypeSel = document.getElementById('soType');
-      const types = Object.keys(singleOriginData);
-      soTypeSel.innerHTML = types.map(t => `<option value="${t}">${t}</option>`).join('');
-      updateSoOrigins();
-
-      const blendSel = document.getElementById('blendVariant');
-      blendSel.innerHTML = Object.keys(blendData).map(k => `<option value="${k}">${k}</option>`).join('');
-      renderBlendProfile();
-
-      const rempahSel = document.getElementById('rempahVariant');
-      rempahSel.innerHTML = Object.keys(rempahData).map(k => `<option value="${k}">${k}</option>`).join('');
-      renderRempahProfile();
-    }
-
-    window.setCardSize = function(cardKey, size, btn) {
-      cardSizes[cardKey] = size;
-      const img = document.getElementById(`${cardKey}Img`);
-      const label = document.getElementById(`${cardKey}PackLabel`);
-      if (cardKey === 'rempah' && size === '250g') {
+      if (variant === 'Kopi Rempah' && sz === '250g') {
+        wrap.style.padding = '0';
+        wrap.style.backgroundImage = 'none';
         img.src = 'assets/kopi-rempah.jpg';
         img.style.width = '100%';
         img.style.height = '100%';
         img.style.objectFit = 'cover';
         img.style.objectPosition = 'center 38%';
         img.style.transform = 'none';
-        document.getElementById('rempahImgWrap').style.padding = '0';
-        if (label) label.style.display = 'none';
-      } else if (cardKey === 'so' && document.getElementById('soType').value === 'Arabika' && document.getElementById('soOrigin').value === 'Gayo') {
-        img.src = 'assets/arabika-gayo.jpg';
-        img.style.width = '100%';
-        img.style.height = '100%';
-        img.style.objectFit = 'cover';
-        img.style.objectPosition = 'center';
-        img.style.transform = 'none';
-        document.getElementById('soImgWrap').style.padding = '0';
-        if (label) label.style.display = 'none';
+        label.style.display = 'none';
       } else {
-        if (cardKey === 'rempah') {
-          img.style.width = '78%';
-          img.style.height = '84%';
-          img.style.objectFit = 'contain';
-          img.style.objectPosition = 'center';
-          img.style.transform = '';
-          document.getElementById('rempahImgWrap').style.padding = '26px 20px 14px';
-          document.getElementById('rempahImgWrap').style.backgroundImage = "url('assets/bg-rempah.svg')";
-          if (label) label.style.display = 'block';
-        }
-        img.src = getPackImg(size);
+        wrap.style.padding = '26px 20px 14px';
+        wrap.style.backgroundImage = `url('${b.bgImage || 'assets/bg-blend.svg'}')`;
+        img.src = getPackImg(sz);
+        img.style.width = '78%';
+        img.style.height = '84%';
+        img.style.objectFit = 'contain';
+        img.style.objectPosition = 'center';
+        img.style.transform = '';
         img.classList.remove('is-1kg', 'is-250g');
-        img.classList.add(size === '1kg' ? 'is-1kg' : 'is-250g');
-        if (label) {
-          label.classList.remove('pos-1kg', 'pos-250g');
-          label.classList.add(size === '1kg' ? 'pos-1kg' : 'pos-250g');
-        }
+        img.classList.add(sz === '1kg' ? 'is-1kg' : 'is-250g');
+        label.textContent = variant;
+        label.style.display = 'block';
+        label.classList.remove('pos-1kg', 'pos-250g');
+        label.classList.add(sz === '1kg' ? 'pos-1kg' : 'pos-250g');
       }
+    }
+
+    function populateAllCatalogSelectors() {
+      ['arabika', 'robusta', 'liberika'].forEach(updateOriginList);
+      const blendSel = document.getElementById('blendVariant');
+      blendSel.innerHTML = Object.keys(blendData).map(k => `<option value="${k}">${k}</option>`).join('');
+      renderBlendProfile();
+    }
+
+    window.setCardSize = function(cardKey, size, btn) {
+      cardSizes[cardKey] = size;
       const siblings = btn.parentElement.querySelectorAll('.size-opt');
       siblings.forEach(s => s.classList.remove('active'));
       btn.classList.add('active');
+      if (cardKey === 'blend') renderBlendProfile();
+      else renderCoffeeCard(cardKey);
     };
 
     window.addCardToCart = function(cardKey) {
-      let name = '';
-      if (cardKey === 'so') {
-        name = document.getElementById('soTitle').textContent;
-      } else if (cardKey === 'blend') {
-        name = document.getElementById('blendVariant').value;
-      } else {
-        name = 'Kopi Rempah Kafenesia';
-      }
+      const name = document.getElementById(`${cardKey}Title`).textContent;
       const size = cardSizes[cardKey];
       const existing = cart.find(c => c.name === name && c.size === size);
       if (existing) existing.qty += 1;
@@ -1767,18 +1768,10 @@
       openDrawer();
     };
 
-    window.quickSelectCard = function(type, variant) {
-      if (type === 'Single Origin') {
-        document.getElementById('card-so').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (type === 'Blend') {
-        if (variant) {
-          document.getElementById('blendVariant').value = variant;
-          renderBlendProfile();
-        }
-        document.getElementById('card-blend').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (type === 'Kopi Rempah') {
-        document.getElementById('card-rempah').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    window.quickSelectCard = function(type) {
+      const map = { Arabika: 'card-arabika', Robusta: 'card-robusta', Liberika: 'card-liberika', Blend: 'card-blend' };
+      const el = document.getElementById(map[type] || 'card-arabika');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
     function renderCart() {
@@ -1786,7 +1779,7 @@
       document.getElementById('cartCount').textContent = totalQty;
       const container = document.getElementById('cartItems');
       if (cart.length === 0) {
-        container.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Keranjang masih kosong. Pilih varian di salah satu dari 3 kartu kopi untuk memulai.</p>';
+        container.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Keranjang masih kosong. Pilih varian di salah satu dari 4 kartu kopi untuk memulai.</p>';
         return;
       }
       container.innerHTML = cart.map((item, i) => `
@@ -1810,11 +1803,11 @@
       renderCart();
     };
 
-    document.getElementById('soType').addEventListener('change', updateSoOrigins);
-    document.getElementById('soOrigin').addEventListener('change', updateSoProcesses);
-    document.getElementById('soProcess').addEventListener('change', renderSoProfile);
+    ['arabika', 'robusta', 'liberika'].forEach(k => {
+      document.getElementById(`${k}Origin`).addEventListener('change', () => updateProcessList(k));
+      document.getElementById(`${k}Process`).addEventListener('change', () => renderCoffeeCard(k));
+    });
     document.getElementById('blendVariant').addEventListener('change', renderBlendProfile);
-    document.getElementById('rempahVariant').addEventListener('change', renderRempahProfile);
 
     function openDrawer() {
       document.getElementById('cartDrawer').classList.add('open');
@@ -1848,7 +1841,6 @@
         if (!data) return;
         if (data.singleOrigin) singleOriginData = data.singleOrigin;
         if (data.blend) blendData = data.blend;
-        if (data.rempah) rempahData = data.rempah;
         populateAllCatalogSelectors();
       })
       .catch(() => {});
