@@ -113,7 +113,7 @@
       "Wamena": {
         "island": "Papua",
         "loc": "Lembah Baliem & Wamena, Papua",
-        "photo": "assets/arabika-wamena.jpg?v=3",
+        "photo": "assets/arabika-wamena.jpg?v=4",
         "bgImage": "assets/bg-papua.svg",
         "bg": "linear-gradient(145deg, #223B1B 0%, #103025 100%)",
         "badge": "#3F6212",
@@ -168,7 +168,7 @@
       "Dampit": {
         "island": "Jawa",
         "loc": "Dampit, Malang, Jawa Timur",
-        "photo": "assets/robusta-dampit.jpg",
+        "photo": "assets/robusta-dampit.jpg?v=2",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #282B19 0%, #4F2614 100%)",
         "badge": "#B45309",
@@ -179,7 +179,7 @@
       "Arumanis": {
         "island": "Jawa",
         "loc": "Dampit / Jawa Timur",
-        "photo": "assets/robusta-arumanis.jpg",
+        "photo": "assets/robusta-arumanis.jpg?v=2",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #283619 0%, #523114 100%)",
         "badge": "#B45309",
@@ -232,7 +232,7 @@
       "Mokka Java": {
         "island": "Jawa",
         "loc": "G. Kelir, Kec. Jambu, Kab. Semarang",
-        "photo": "assets/robusta-mokka-java.jpg",
+        "photo": "assets/robusta-mokka-java.jpg?v=2",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #22341F 0%, #432415 100%)",
         "badge": "#B45309",
