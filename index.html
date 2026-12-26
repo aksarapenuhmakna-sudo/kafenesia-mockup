@@ -1627,15 +1627,43 @@
       const item = singleOriginData[type][origin];
       const prof = item.processes[proc];
 
-      document.getElementById('card-so').style.background = item.bg;
-      document.getElementById('soImgWrap').style.backgroundImage = `url('${getOriginBgImage(item.island, origin, item)}')`;
+      const soCard = document.getElementById('card-so');
+      const soWrap = document.getElementById('soImgWrap');
+      const soImg = document.getElementById('soImg');
+      const soLabel = document.getElementById('soPackLabel');
+
+      soCard.style.background = item.bg;
       document.getElementById('soIslandBadge').textContent = item.island;
       document.getElementById('soIslandBadge').style.background = item.badge;
       document.getElementById('soTypeBadge').textContent = type;
       document.getElementById('soTitle').textContent = `${type} ${origin} — ${proc}`;
-      document.getElementById('soPackLabel').textContent = `${origin}`;
+      soLabel.textContent = `${origin}`;
       document.getElementById('soNotes').textContent = prof.notes;
       document.getElementById('soSpecs').innerHTML = `📍 ${item.loc}<br />🔥 Roast: ${prof.roast}`;
+
+      if (type === 'Arabika' && origin === 'Gayo') {
+        soWrap.style.padding = '0';
+        soWrap.style.backgroundImage = 'none';
+        soImg.src = 'assets/arabika-gayo.jpg';
+        soImg.style.width = '100%';
+        soImg.style.height = '100%';
+        soImg.style.objectFit = 'cover';
+        soImg.style.objectPosition = 'center';
+        soImg.style.transform = 'none';
+        soLabel.style.display = 'none';
+      } else {
+        soWrap.style.padding = '26px 20px 14px';
+        soWrap.style.backgroundImage = `url('${getOriginBgImage(item.island, origin, item)}')`;
+        soImg.src = getPackImg(cardSizes.so);
+        soImg.style.width = '78%';
+        soImg.style.height = '84%';
+        soImg.style.objectFit = 'contain';
+        soImg.style.objectPosition = 'center';
+        soImg.style.transform = '';
+        soImg.classList.remove('is-1kg', 'is-250g');
+        soImg.classList.add(cardSizes.so === '1kg' ? 'is-1kg' : 'is-250g');
+        soLabel.style.display = 'block';
+      }
     }
 
     function renderBlendProfile() {
@@ -1688,6 +1716,15 @@
         img.style.objectPosition = 'center 38%';
         img.style.transform = 'none';
         document.getElementById('rempahImgWrap').style.padding = '0';
+        if (label) label.style.display = 'none';
+      } else if (cardKey === 'so' && document.getElementById('soType').value === 'Arabika' && document.getElementById('soOrigin').value === 'Gayo') {
+        img.src = 'assets/arabika-gayo.jpg';
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.objectPosition = 'center';
+        img.style.transform = 'none';
+        document.getElementById('soImgWrap').style.padding = '0';
         if (label) label.style.display = 'none';
       } else {
         if (cardKey === 'rempah') {
