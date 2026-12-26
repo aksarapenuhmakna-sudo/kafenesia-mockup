@@ -102,7 +102,7 @@
       "Toraja": {
         "island": "Sulawesi",
         "loc": "Tana Toraja, Sulawesi Selatan",
-        "photo": "assets/arabika-toraja.jpg",
+        "photo": "assets/arabika-toraja.jpg?v=2",
         "bgImage": "assets/bg-toraja.jpg",
         "bg": "linear-gradient(145deg, #2D193E 0%, #163826 100%)",
         "badge": "#5B21B6",
@@ -113,7 +113,7 @@
       "Wamena": {
         "island": "Papua",
         "loc": "Lembah Baliem & Wamena, Papua",
-        "photo": "assets/arabika-wamena.jpg",
+        "photo": "assets/arabika-wamena.jpg?v=2",
         "bgImage": "assets/bg-papua.svg",
         "bg": "linear-gradient(145deg, #223B1B 0%, #103025 100%)",
         "badge": "#3F6212",
