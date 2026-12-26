@@ -1,21 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2D1415"/>
-      <stop offset="55%" stop-color="#1A2C22"/>
-      <stop offset="100%" stop-color="#0C1C14"/>
+      <stop offset="0%" stop-color="#281112"/>
+      <stop offset="50%" stop-color="#142C1F"/>
+      <stop offset="100%" stop-color="#08160F"/>
     </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#E5A03B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E5A03B" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="600" height="720" fill="url(#sky)"/>
-  <!-- Espresso Crema Swirl Waves -->
-  <path d="M0 190 Q150 110 300 190 T600 170" fill="none" stroke="#E5A03B" stroke-opacity="0.22" stroke-width="3"/>
-  <path d="M0 240 Q180 160 340 240 T600 220" fill="none" stroke="#D42720" stroke-opacity="0.25" stroke-width="2"/>
-  <path d="M0 520 Q200 440 400 520 T600 480" fill="none" stroke="#E5A03B" stroke-opacity="0.18" stroke-width="2.5"/>
-  <!-- Stylized Coffee Beans -->
-  <g fill="#261510" stroke="#E5A03B" stroke-opacity="0.35" stroke-width="2">
-    <ellipse cx="130" cy="150" rx="34" ry="22" transform="rotate(-25 130 150)"/>
-    <ellipse cx="470" cy="190" rx="40" ry="26" transform="rotate(20 470 190)"/>
-    <ellipse cx="150" cy="540" rx="38" ry="24" transform="rotate(15 150 540)"/>
-    <ellipse cx="460" cy="510" rx="32" ry="20" transform="rotate(-30 460 510)"/>
+  <rect width="600" height="720" fill="url(#glow)"/>
+  <g fill="none" stroke-opacity="0.28">
+    <path d="M-20 180 Q150 90 310 180 T620 150" stroke="#E5A03B" stroke-width="3"/>
+    <path d="M-20 220 Q180 140 350 220 T620 200" stroke="#D42720" stroke-width="2"/>
+    <path d="M-20 510 Q200 420 400 510 T620 470" stroke="#E5A03B" stroke-width="3"/>
+    <path d="M-20 550 Q190 470 380 550 T620 520" stroke="#D42720" stroke-width="2"/>
+  </g>
+  <g fill="#1F120D" stroke="#E5A03B" stroke-opacity="0.45" stroke-width="2">
+    <ellipse cx="110" cy="140" rx="38" ry="24" transform="rotate(-25 110 140)"/>
+    <path d="M85 140 Q110 132 135 140" fill="none" stroke="#E5A03B" stroke-opacity="0.5"/>
+    <ellipse cx="485" cy="175" rx="44" ry="28" transform="rotate(20 485 175)"/>
+    <path d="M455 175 Q485 166 515 175" fill="none" stroke="#E5A03B" stroke-opacity="0.5"/>
+    <ellipse cx="135" cy="560" rx="40" ry="26" transform="rotate(15 135 560)"/>
+    <ellipse cx="465" cy="545" rx="36" ry="22" transform="rotate(-30 465 545)"/>
   </g>
 </svg>

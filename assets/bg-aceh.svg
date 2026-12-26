@@ -1,58 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0B2217"/>
-      <stop offset="55%" stop-color="#19422C"/>
-      <stop offset="100%" stop-color="#0A1B12"/>
+      <stop offset="0%" stop-color="#071810"/>
+      <stop offset="45%" stop-color="#173E29"/>
+      <stop offset="100%" stop-color="#06120B"/>
     </linearGradient>
-    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3E2A1F"/>
-      <stop offset="100%" stop-color="#1D120C"/>
-    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#E5A03B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E5A03B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="600" height="720" fill="url(#sky)"/>
-  <!-- Misty Gayo Mountains -->
-  <path d="M0 360 Q140 240 280 310 T600 280 L600 720 L0 720 Z" fill="#123121" opacity="0.8"/>
-  <path d="M0 430 Q180 340 360 400 T600 370 L600 720 L0 720 Z" fill="#0D2519" opacity="0.9"/>
-  <!-- Subtle Gayo Carving Border -->
-  <g stroke="#E5A03B" stroke-opacity="0.22" fill="none" stroke-width="1.5">
-    <rect x="20" y="20" width="560" height="680" rx="8"/>
-    <circle cx="300" cy="145" r="95" stroke-dasharray="6 4"/>
-  </g>
-  <!-- Rumoh Aceh Stilt House -->
-  <g transform="translate(55, 110)">
-    <!-- Roof Gable -->
-    <polygon points="245,10 475,180 15,180" fill="#2A1C15" stroke="#E5A03B" stroke-opacity="0.55" stroke-width="2.5"/>
-    <polygon points="245,30 435,172 55,172" fill="none" stroke="#C89B62" stroke-opacity="0.4" stroke-width="1.5"/>
-    <!-- Gayo Ornament inside Gable -->
-    <path d="M245 55 C215 95, 275 95, 245 135 C215 110, 175 135, 195 160 M245 55 C275 95, 215 95, 245 135 C275 110, 315 135, 295 160" fill="none" stroke="#E5A03B" stroke-opacity="0.5" stroke-width="2"/>
-    <!-- Roof Ridge Finial -->
-    <path d="M245 10 L245 -10 M232 -2 L245 10 L258 -2" stroke="#E5A03B" stroke-width="2.5" fill="none"/>
-    <!-- Main Body -->
-    <rect x="45" y="180" width="400" height="170" fill="url(#wood)" stroke="#E5A03B" stroke-opacity="0.45" stroke-width="2"/>
-    <!-- Horizontal Timber Planks -->
-    <g stroke="#C89B62" stroke-opacity="0.22" stroke-width="1">
-      <line x1="45" y1="205" x2="445" y2="205"/>
-      <line x1="45" y1="230" x2="445" y2="230"/>
-      <line x1="45" y1="255" x2="445" y2="255"/>
-      <line x1="45" y1="280" x2="445" y2="280"/>
-      <line x1="45" y1="305" x2="445" y2="305"/>
-      <line x1="45" y1="330" x2="445" y2="330"/>
+  <rect width="600" height="720" fill="url(#sun)"/>
+  <!-- Layered Gayo Highlands -->
+  <path d="M0 320 Q120 210 250 280 T480 230 L600 290 L600 720 L0 720 Z" fill="#102C1D"/>
+  <path d="M0 380 Q160 290 310 350 T600 320 L600 720 L0 720 Z" fill="#0B2216"/>
+  <path d="M0 450 Q200 380 400 430 T600 400 L600 720 L0 720 Z" fill="#071810"/>
+  <rect width="600" height="720" fill="url(#hatch)"/>
+  <!-- Rumoh Aceh Detailed Silhouette & Woodwork -->
+  <g transform="translate(55, 115)">
+    <polygon points="245,8 480,185 10,185" fill="#1F150F" stroke="#C89B62" stroke-opacity="0.65" stroke-width="2.5"/>
+    <polygon points="245,28 442,175 48,175" fill="none" stroke="#E5A03B" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Traditional Gayo Kerawang Carving -->
+    <path d="M245 48 C205 92, 285 92, 245 140 M245 48 C285 92, 205 92, 245 140" fill="none" stroke="#E5A03B" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M180 155 Q245 120 310 155" fill="none" stroke="#C89B62" stroke-opacity="0.5" stroke-width="2"/>
+    <circle cx="245" cy="95" r="14" fill="none" stroke="#E5A03B" stroke-opacity="0.65" stroke-width="1.8"/>
+    <!-- Main Timber Body -->
+    <rect x="42" y="185" width="406" height="170" fill="#231610" stroke="#C89B62" stroke-opacity="0.5" stroke-width="2"/>
+    <g stroke="#E5A03B" stroke-opacity="0.2" stroke-width="1">
+      <line x1="42" y1="210" x2="448" y2="210"/><line x1="42" y1="235" x2="448" y2="235"/>
+      <line x1="42" y1="260" x2="448" y2="260"/><line x1="42" y1="285" x2="448" y2="285"/>
+      <line x1="42" y1="310" x2="448" y2="310"/><line x1="42" y1="335" x2="448" y2="335"/>
     </g>
-    <!-- Carved Window & Shutters -->
-    <rect x="195" y="210" width="100" height="95" fill="#120B08" stroke="#E5A03B" stroke-opacity="0.5" stroke-width="2"/>
-    <rect x="155" y="210" width="38" height="95" fill="#2E1E16" stroke="#C89B62" stroke-opacity="0.45"/>
-    <rect x="297" y="210" width="38" height="95" fill="#2E1E16" stroke="#C89B62" stroke-opacity="0.45"/>
-    <!-- Carved Frieze -->
-    <rect x="35" y="350" width="420" height="28" fill="#241610" stroke="#E5A03B" stroke-opacity="0.5"/>
-    <!-- Stilts / Pillars -->
-    <g fill="#231610" stroke="#C89B62" stroke-opacity="0.35" stroke-width="1.5">
-      <rect x="65" y="378" width="22" height="210"/>
-      <rect x="175" y="378" width="22" height="210"/>
-      <rect x="295" y="378" width="22" height="210"/>
-      <rect x="405" y="378" width="22" height="210"/>
+    <!-- Carved Windows -->
+    <rect x="195" y="215" width="100" height="95" fill="#0D0805" stroke="#E5A03B" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="155" y="215" width="36" height="95" fill="#2E1D15" stroke="#C89B62" stroke-opacity="0.45"/>
+    <rect x="299" y="215" width="36" height="95" fill="#2E1D15" stroke="#C89B62" stroke-opacity="0.45"/>
+    <!-- Carved Frieze & Stilts -->
+    <rect x="30" y="355" width="430" height="26" fill="#1A100B" stroke="#E5A03B" stroke-opacity="0.5"/>
+    <g fill="#160D09" stroke="#C89B62" stroke-opacity="0.35">
+      <rect x="65" y="381" width="24" height="210"/><rect x="175" y="381" width="24" height="210"/>
+      <rect x="295" y="381" width="24" height="210"/><rect x="405" y="381" width="24" height="210"/>
     </g>
   </g>
-  <!-- Bottom Vignette -->
-  <rect y="520" width="600" height="200" fill="url(#sky)" opacity="0.55"/>
+  <!-- Foreground Coffee Leaves -->
+  <g fill="#0A1E13" stroke="#2D5A3E" stroke-opacity="0.5">
+    <ellipse cx="70" cy="640" rx="55" ry="22" transform="rotate(-25 70 640)"/>
+    <ellipse cx="140" cy="665" rx="48" ry="18" transform="rotate(15 140 665)"/>
+    <ellipse cx="520" cy="645" rx="60" ry="22" transform="rotate(28 520 645)"/>
+  </g>
 </svg>
