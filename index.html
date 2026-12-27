@@ -1750,7 +1750,7 @@
 
       const customPhoto = sz === '1kg' ? (b.photo1kg || b.photo) : (b.photo250 || b.photo);
       const blendFallbackMap = {
-        'Blend Espresso': 'assets/blend-espresso.jpg',
+        'Blend Espresso': sz === '1kg' ? 'assets/blend-espresso.jpg' : 'assets/blend-espresso-250g.jpg',
         'Blend Premium': 'assets/blend-premium.jpg',
         'Kopi Rempah': sz === '1kg' ? 'assets/kopi-rempah-1kg.jpg' : 'assets/kopi-rempah.jpg'
       };

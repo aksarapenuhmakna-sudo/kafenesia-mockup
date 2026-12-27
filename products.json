@@ -258,7 +258,8 @@
   },
   "blend": {
     "Blend Espresso": {
-      "photo": "assets/blend-espresso.jpg",
+      "photo250": "assets/blend-espresso-250g.jpg",
+      "photo1kg": "assets/blend-espresso.jpg",
       "bgImage": "assets/bg-blend.svg",
       "bg": "linear-gradient(145deg, #3B1212 0%, #11291D 100%)",
       "roast": "Italian / Dark",
