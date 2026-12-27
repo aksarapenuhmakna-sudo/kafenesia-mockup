@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Editor Produk — KAFENESIA.ID</title>
   <link rel="icon" type="image/png" href="assets/logo-kafenesia.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -883,7 +884,6 @@
         catalog = data;
         initSo();
         renderBlendList();
-        renderRempahList();
       })
       .catch(() => {
         showStatus('Gagal memuat products.json (buka editor ini melalui https://kafenesia.id/editor.html atau server lokal).', false);
