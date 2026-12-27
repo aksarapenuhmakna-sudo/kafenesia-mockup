@@ -1671,7 +1671,8 @@
         'Mokka Java': 'assets/robusta-mokka-java.jpg?v=2'
       };
       const fallbackPhoto = cardKey === 'arabika' ? (arabikaFallbackMap[origin] || null)
-        : (cardKey === 'robusta' ? (robustaFallbackMap[origin] || null) : null);
+        : (cardKey === 'robusta' ? (robustaFallbackMap[origin] || null)
+        : (cardKey === 'liberika' ? 'assets/liberika-excelsa.jpg' : null));
       const fullPhoto = customPhoto || fallbackPhoto;
 
       if (fullPhoto) {

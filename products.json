@@ -245,6 +245,7 @@
       "Nusantara": {
         "island": "Jawa",
         "loc": "Wonosalam & Dataran Rendah Nusantara",
+        "photo": "assets/liberika-excelsa.jpg",
         "bgImage": "assets/bg-jawa.jpg",
         "bg": "linear-gradient(145deg, #273D18 0%, #4D3812 100%)",
         "badge": "#3F6212",
