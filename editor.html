@@ -276,6 +276,7 @@
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <a href="index.html" class="btn btn-outline">← Lihat Website</a>
+      <a href="gallery.html" class="btn btn-outline">Lihat Galery</a>
       <button class="btn btn-outline" onclick="downloadJson()">⬇ Download products.json</button>
       <button class="btn btn-red" onclick="publishToGitHub()">☁ Simpan &amp; Publish ke GitHub</button>
       <button class="btn btn-outline" onclick="logoutEditor()">Keluar</button>
@@ -302,6 +303,7 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('so', this)">1–3. Arabika / Robusta / Liberika</button>
       <button class="tab-btn" onclick="switchTab('blend', this)">4. Blend (Espresso, Premium, Kopi Rempah)</button>
+      <button class="tab-btn" onclick="switchTab('gallery', this)">5. Galery (Foto &amp; Deskripsi)</button>
     </div>
 
     <!-- TAB 1: SINGLE ORIGIN -->
@@ -445,17 +447,67 @@
         </div>
       </div>
     </section>
+    <!-- TAB 4: GALERY -->
+    <section id="tab-gallery" class="editor-grid" style="display:none;">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <label class="mono" style="font-size:0.74rem; color:var(--ink-muted);">DAFTAR FOTO GALERY</label>
+          <button class="btn btn-gold" style="padding:5px 10px; font-size:0.75rem;" onclick="addGalleryItem()">+ Tambah</button>
+        </div>
+        <div id="galleryList"></div>
+        <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top:12px;" onclick="downloadGalleryJson()">⬇ Download gallery.json</button>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 id="galleryFormTitle">Edit Foto Galery</h3>
+          <button class="btn btn-danger" onclick="deleteGalleryItem()">Hapus Foto</button>
+        </div>
+        <div style="background:rgba(229,160,59,0.1); border:1px solid rgba(229,160,59,0.35); border-radius:8px; padding:10px 14px; font-size:0.82rem; color:#F5E6CC; margin-bottom:16px;">
+          <strong>Panduan:</strong> Ukuran foto ideal <strong>1:1 (1080×1080 px)</strong>, format JPG/PNG (maks. 2 MB). Deskripsi maksimal <strong>160 karakter</strong>.
+        </div>
+        <div class="form-grid">
+          <div class="field" style="grid-column:span 2;">
+            <label>Judul Singkat (opsional)</label>
+            <input type="text" id="fGalleryTitle" class="input" maxlength="60" placeholder="mis. Kegiatan Roasting Mingguan" oninput="updateGalleryField('title', this.value)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Deskripsi <span id="galleryCharCount" class="mono" style="color:var(--gold); float:right;">0 / 160</span></label>
+            <textarea id="fGalleryDesc" class="input" rows="3" maxlength="160" placeholder="Ceritakan singkat momen atau foto ini (maks. 160 karakter)..." oninput="updateGalleryField('description', this.value)"></textarea>
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Upload Foto Langsung (otomatis terupload ke GitHub saat klik Simpan &amp; Publish)</label>
+            <input type="file" id="fGalleryFile" class="input" accept="image/jpeg,image/png,image/webp" onchange="handleGalleryFile(event)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Path / URL Foto</label>
+            <input type="text" id="fGalleryPhoto" class="input" placeholder="assets/gallery/nama-foto.jpg" oninput="updateGalleryField('photo', this.value)" />
+          </div>
+          <div class="field" style="grid-column:span 2;">
+            <label>Preview Foto</label>
+            <div style="width:180px; height:180px; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#0A1F14; display:flex; align-items:center; justify-content:center;">
+              <img id="fGalleryPreview" src="" alt="Preview" style="width:100%; height:100%; object-fit:cover; display:none;" />
+              <span id="fGalleryPreviewEmpty" style="font-size:0.78rem; color:var(--ink-muted);">Belum ada foto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
     const REPO_OWNER = 'aksarapenuhmakna-sudo';
     const REPO_NAME = 'kafenesia-mockup';
     const FILE_PATH = 'products.json';
+    const GALLERY_PATH = 'gallery.json';
 
     let catalog = { singleOrigin: {}, blend: {}, rempah: {} };
+    let galleryItems = [];
+    let pendingGalleryUploads = {};
     let currentSoOrigin = '';
     let currentBlend = '';
     let currentRempah = '';
+    let currentGalleryIdx = -1;
 
     const islandBadgeMap = {
       Sumatera: '#1C4E35',
@@ -484,7 +536,8 @@
       btn.classList.add('active');
       document.getElementById('tab-so').style.display = tab === 'so' ? 'grid' : 'none';
       document.getElementById('tab-blend').style.display = tab === 'blend' ? 'grid' : 'none';
-      document.getElementById('tab-rempah').style.display = tab === 'rempah' ? 'grid' : 'none';
+      document.getElementById('tab-gallery').style.display = tab === 'gallery' ? 'grid' : 'none';
+      if (tab === 'gallery') renderGalleryEditorList();
     };
 
     // --- SINGLE ORIGIN ---
@@ -716,6 +769,175 @@
       renderRempahList();
     };
 
+    // --- GALERY EDITOR ---
+    function renderGalleryEditorList() {
+      const box = document.getElementById('galleryList');
+      if (!box) return;
+      if (galleryItems.length === 0) {
+        box.innerHTML = '<div style="font-size:0.84rem; color:var(--ink-muted); padding:10px 0;">Belum ada foto. Klik <b>+ Tambah</b>.</div>';
+        document.getElementById('galleryFormTitle').textContent = 'Edit Foto Galery';
+        document.getElementById('fGalleryTitle').value = '';
+        document.getElementById('fGalleryDesc').value = '';
+        document.getElementById('fGalleryPhoto').value = '';
+        document.getElementById('galleryCharCount').textContent = '0 / 160';
+        document.getElementById('fGalleryPreview').style.display = 'none';
+        document.getElementById('fGalleryPreviewEmpty').style.display = 'block';
+        return;
+      }
+      if (currentGalleryIdx < 0 || currentGalleryIdx >= galleryItems.length) currentGalleryIdx = 0;
+      box.innerHTML = galleryItems.map((item, idx) => `
+        <div class="list-item ${idx === currentGalleryIdx ? 'active' : ''}" onclick="selectGalleryItem(${idx})">
+          <div>
+            <strong>${item.title || ('Foto #' + (idx + 1))}</strong>
+            <small>${(item.description || '').slice(0, 38)}</small>
+          </div>
+        </div>
+      `).join('');
+      selectGalleryItem(currentGalleryIdx, true);
+    }
+
+    window.selectGalleryItem = function(idx, skipRender) {
+      currentGalleryIdx = idx;
+      const item = galleryItems[idx];
+      if (!item) return;
+      document.getElementById('galleryFormTitle').textContent = item.title || ('Foto #' + (idx + 1));
+      document.getElementById('fGalleryTitle').value = item.title || '';
+      document.getElementById('fGalleryDesc').value = (item.description || '').slice(0, 160);
+      document.getElementById('fGalleryPhoto').value = item.photo || '';
+      document.getElementById('galleryCharCount').textContent = `${(item.description || '').length} / 160`;
+      const img = document.getElementById('fGalleryPreview');
+      const empty = document.getElementById('fGalleryPreviewEmpty');
+      const previewSrc = item._preview || item.photo || '';
+      if (previewSrc) {
+        img.src = previewSrc;
+        img.style.display = 'block';
+        empty.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        empty.style.display = 'block';
+      }
+      if (!skipRender) {
+        document.querySelectorAll('#galleryList .list-item').forEach((el, i) => {
+          el.classList.toggle('active', i === idx);
+        });
+      }
+    };
+
+    window.addGalleryItem = function() {
+      galleryItems.push({ title: 'Foto Baru', photo: '', description: '' });
+      currentGalleryIdx = galleryItems.length - 1;
+      renderGalleryEditorList();
+    };
+
+    window.deleteGalleryItem = function() {
+      if (currentGalleryIdx < 0 || !galleryItems[currentGalleryIdx]) return;
+      if (!confirm('Hapus foto ini dari galeri?')) return;
+      const removed = galleryItems.splice(currentGalleryIdx, 1)[0];
+      if (removed && removed.photo && pendingGalleryUploads[removed.photo]) {
+        delete pendingGalleryUploads[removed.photo];
+      }
+      currentGalleryIdx = Math.max(0, currentGalleryIdx - 1);
+      renderGalleryEditorList();
+    };
+
+    window.updateGalleryField = function(field, val) {
+      const item = galleryItems[currentGalleryIdx];
+      if (!item) return;
+      if (field === 'description') {
+        val = val.slice(0, 160);
+        document.getElementById('galleryCharCount').textContent = `${val.length} / 160`;
+      }
+      item[field] = val;
+      if (field === 'photo') {
+        delete item._preview;
+        const img = document.getElementById('fGalleryPreview');
+        const empty = document.getElementById('fGalleryPreviewEmpty');
+        if (val) {
+          img.src = val;
+          img.style.display = 'block';
+          empty.style.display = 'none';
+        } else {
+          img.style.display = 'none';
+          empty.style.display = 'block';
+        }
+      }
+      if (field === 'title') {
+        document.getElementById('galleryFormTitle').textContent = val || ('Foto #' + (currentGalleryIdx + 1));
+      }
+    };
+
+    window.handleGalleryFile = function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showStatus('Ukuran foto terlalu besar (maks. 2 MB). Kecilkan dulu di Canva/HP.', false);
+        e.target.value = '';
+        return;
+      }
+      const item = galleryItems[currentGalleryIdx];
+      if (!item) return;
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const slug = (file.name.replace(/\.[^.]+$/, '') || 'foto').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
+      const ghPath = `assets/gallery/${Date.now()}-${slug}.${ext}`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const base64 = dataUrl.split(',')[1];
+        pendingGalleryUploads[ghPath] = base64;
+        item.photo = ghPath;
+        item._preview = dataUrl;
+        document.getElementById('fGalleryPhoto').value = ghPath;
+        const img = document.getElementById('fGalleryPreview');
+        img.src = dataUrl;
+        img.style.display = 'block';
+        document.getElementById('fGalleryPreviewEmpty').style.display = 'none';
+        showStatus(`Foto siap diupload ke ${ghPath}. Klik "Simpan & Publish ke GitHub" untuk menerbitkan.`, true);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function cleanGalleryForSave() {
+      return galleryItems.map(({ title, photo, description }) => ({
+        title: (title || '').trim(),
+        photo: (photo || '').trim(),
+        description: (description || '').trim().slice(0, 160)
+      }));
+    }
+
+    window.downloadGalleryJson = function() {
+      const blob = new Blob([JSON.stringify(cleanGalleryForSave(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gallery.json';
+      a.click();
+      showStatus('File gallery.json berhasil didownload.', true);
+    };
+
+    async function githubPutFile(token, filePath, base64Content, message) {
+      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${filePath}`;
+      const getRes = await fetch(apiUrl, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+      });
+      let sha = undefined;
+      if (getRes.ok) {
+        const fileData = await getRes.json();
+        sha = fileData.sha;
+      }
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message, content: base64Content, sha })
+      });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `Gagal menyimpan ${filePath}`);
+      }
+    }
+
     // --- EXPORT & GITHUB PUBLISH ---
     window.downloadJson = function() {
       const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
@@ -729,40 +951,22 @@
     window.publishToGitHub = async function() {
       const token = document.getElementById('ghToken').value.trim() || localStorage.getItem('kafenesia_gh_token');
       if (!token) {
-        showStatus('Masukkan GitHub Personal Access Token terlebih dahulu (atau gunakan tombol Download products.json).', false);
+        showStatus('Masukkan GitHub Personal Access Token terlebih dahulu (atau gunakan tombol Download JSON).', false);
         return;
       }
       showStatus('Sedang mengirim perubahan ke GitHub...', true);
       try {
-        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
-        const getRes = await fetch(apiUrl, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        let sha = undefined;
-        if (getRes.ok) {
-          const fileData = await getRes.json();
-          sha = fileData.sha;
+        const uploadPaths = Object.keys(pendingGalleryUploads);
+        for (const p of uploadPaths) {
+          await githubPutFile(token, p, pendingGalleryUploads[p], `Upload gallery image ${p} via Editor Kafenesia`);
+          delete pendingGalleryUploads[p];
         }
-        const jsonStr = JSON.stringify(catalog, null, 2);
-        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Update katalog produk via Editor Kafenesia',
-            content: contentB64,
-            sha
-          })
-        });
-        if (!putRes.ok) {
-          const err = await putRes.json();
-          throw new Error(err.message || 'Gagal menyimpan ke GitHub');
-        }
-        showStatus('Berhasil! products.json sudah terupdate di GitHub. Website kafenesia.id akan ikut berubah dalam ±1 menit.', true);
+        const prodContent = btoa(unescape(encodeURIComponent(JSON.stringify(catalog, null, 2))));
+        await githubPutFile(token, FILE_PATH, prodContent, 'Update katalog produk via Editor Kafenesia');
+        const galContent = btoa(unescape(encodeURIComponent(JSON.stringify(cleanGalleryForSave(), null, 2))));
+        await githubPutFile(token, GALLERY_PATH, galContent, 'Update gallery.json via Editor Kafenesia');
+
+        showStatus('Berhasil! products.json & gallery.json sudah terupdate di GitHub. Website kafenesia.id akan ikut berubah dalam ±1 menit.', true);
       } catch (e) {
         showStatus('Gagal publish: ' + e.message, false);
       }
@@ -888,6 +1092,14 @@
       .catch(() => {
         showStatus('Gagal memuat products.json (buka editor ini melalui https://kafenesia.id/editor.html atau server lokal).', false);
       });
+
+    fetch('gallery.json?v=' + Date.now())
+      .then(r => r.ok ? r.json() : [])
+      .then(data => {
+        galleryItems = Array.isArray(data) ? data : [];
+        renderGalleryEditorList();
+      })
+      .catch(() => { galleryItems = []; });
   </script>
 </body>
 </html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galery — KAFENESIA Indonesian Coffee</title>
+  <link rel="icon" type="image/png" href="assets/logo-kafenesia.png" />
+  <link rel="canonical" href="https://kafenesia.id/gallery.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Galeri foto kegiatan, roastery, kemasan, booth mini kontainer, dan coffee bike Kafenesia Indonesia." />
+  <meta name="theme-color" content="#0A1F14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="KAFENESIA" />
+  <meta property="og:title" content="Galery — KAFENESIA Indonesian Coffee" />
+  <meta property="og:description" content="Dokumentasi roastery, kemitraan, dan produk kopi Nusantara Kafenesia." />
+  <meta property="og:url" content="https://kafenesia.id/gallery.html" />
+  <meta property="og:image" content="https://kafenesia.id/assets/kedai-mini-kontainer.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #0A1F14;
+      --roast-dark: #102D1E;
+      --crema-light: #0D2519;
+      --crema-warm: #143624;
+      --card-bg: #163B28;
+      --crimson: #D42720;
+      --gold: #E5A03B;
+      --ink: #F5F3EC;
+      --ink-muted: #BDD0C4;
+      --border: #26593E;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--crema-light);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 31, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .nav a:hover, .nav a.active { color: var(--gold); }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .back-btn:hover { background: var(--gold); color: var(--espresso); }
+
+    /* Hero */
+    .page-hero {
+      padding: 58px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 20%, rgba(229, 160, 59, 0.12), transparent 55%), var(--espresso);
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .page-hero p {
+      color: var(--ink-muted);
+      max-width: 620px;
+      font-size: 1rem;
+    }
+
+    /* Gallery Grid */
+    .gallery-section { padding: 48px 0 72px; flex: 1; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .gallery-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gallery-card:hover .gallery-thumb img { transform: scale(1.04); }
+    .gallery-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .gallery-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .gallery-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--espresso);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 15, 10, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 720px;
+      width: 100%;
+      background: var(--espresso);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #06120C;
+      display: block;
+    }
+    .lightbox-caption {
+      padding: 16px 20px;
+    }
+    .lightbox-caption h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 4px; }
+    .lightbox-caption p { color: var(--ink-muted); font-size: 0.9rem; }
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(10,31,20,0.85);
+      color: #FFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--espresso);
+      padding: 24px 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 80;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+    }
+    .wa-float svg { width: 32px; height: 32px; display: block; }
+
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">KAFENESIA</a>
+      <nav class="nav">
+        <a href="index.html#katalog">Shop Coffee</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#approach">Relasi</a>
+        <a href="index.html#b2b">Kemitraan</a>
+        <a href="gallery.html" class="active">Galery</a>
+      </nav>
+      <a href="index.html" class="back-btn">← Beranda</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Kafenesia Moments</span>
+      <h1>Galery Kafenesia</h1>
+      <p>Kumpulan dokumentasi aktivitas roastery, biji kopi pilihan Nusantara, kemasan terbaru, hingga unit kemitraan Coffee Shop &amp; Coffee Bike.</p>
+    </div>
+  </section>
+
+  <main class="gallery-section">
+    <div class="container">
+      <div id="galleryGrid" class="gallery-grid">
+        <div class="empty-state">Memuat galeri...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox Preview -->
+  <div id="lightbox" class="lightbox" onclick="if (event.target === this) closeLightbox()">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">×</button>
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 KAFENESIA — Fresh Roasted &amp; Green Beans Indonesian Coffee</span>
+      <a href="index.html" style="color:var(--gold);">Kembali ke Halaman Utama</a>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/628561001113?text=Halo%20Kafenesia%2C%20saya%20ingin%20bertanya%20tentang%20produk%20kopi."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Chat WhatsApp Kafenesia (+62 856 100 1113)"
+    title="Chat WhatsApp Kafenesia (+62 856 100 1113)"
+  >
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.004 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.2 28.8l6.588-1.69A12.74 12.74 0 0 0 16.004 28.8c7.068 0 12.796-5.73 12.796-12.8 0-7.07-5.728-12.8-12.796-12.8zm0 23.438c-1.99 0-3.94-.536-5.64-1.546l-.404-.24-3.91 1.004 1.044-3.812-.264-.42A10.61 10.61 0 0 1 5.362 16c0-5.87 4.774-10.642 10.642-10.642 5.866 0 10.638 4.772 10.638 10.642 0 5.868-4.772 10.638-10.638 10.638zm5.834-7.97c-.32-.16-1.89-.932-2.182-1.038-.294-.108-.508-.16-.72.16-.214.32-.828 1.038-1.014 1.252-.186.212-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.586-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.988-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.616-.092 1.89-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.132-.294-.212-.614-.372z"/>
+    </svg>
+  </a>
+
+  <script>
+    let galleryItems = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openLightbox(idx) {
+      const item = galleryItems[idx];
+      if (!item) return;
+      document.getElementById('lbImg').src = item.photo || '';
+      document.getElementById('lbImg').alt = item.title || 'Galery Kafenesia';
+      document.getElementById('lbTitle').textContent = item.title || '';
+      document.getElementById('lbDesc').textContent = item.description || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function renderGallery(items) {
+      galleryItems = Array.isArray(items) ? items : [];
+      const grid = document.getElementById('galleryGrid');
+      if (galleryItems.length === 0) {
+        grid.innerHTML = '<div class="empty-state">Belum ada foto di galeri. Tambahkan foto melalui halaman Editor Produk.</div>';
+        return;
+      }
+      grid.innerHTML = galleryItems.map((item, idx) => `
+        <article class="gallery-card" onclick="openLightbox(${idx})">
+          <div class="gallery-thumb">
+            <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title || 'Galery Kafenesia')}" loading="lazy" />
+          </div>
+          <div class="gallery-body">
+            ${item.title ? `<h3 class="gallery-title">${escapeHtml(item.title)}</h3>` : ''}
+            <p class="gallery-desc">${escapeHtml(item.description || '')}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    fetch('gallery.json?v=' + Date.now())
+      .then(r => r.ok ? r.json() : [])
+      .then(renderGallery)
+      .catch(() => renderGallery([]));
+  </script>
+</body>
+</html>

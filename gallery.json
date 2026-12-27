@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Kedai Kopi Mini Kontainer",
+    "photo": "assets/kedai-mini-kontainer.jpg",
+    "description": "Booth kontainer minimalis Kafenesia siap melayani kopi segar untuk event, perkantoran, dan ruang publik."
+  },
+  {
+    "title": "Single Origin Nusantara",
+    "photo": "assets/arabika-gayo.jpg",
+    "description": "Pilihan biji kopi terbaik langsung dari petani lokal Aceh hingga Papua, disangrai segar dengan standar roastery."
+  },
+  {
+    "title": "Blend Espresso Andalan",
+    "photo": "assets/blend-espresso.jpg",
+    "description": "Racikan terlaris untuk mesin espresso dan kopi susu kekinian dengan crema tebal dan rasa konsisten."
+  }
+]
