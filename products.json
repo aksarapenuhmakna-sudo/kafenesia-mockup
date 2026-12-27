@@ -126,6 +126,7 @@
       "Gayo": {
         "island": "Sumatera",
         "loc": "Dataran Tinggi Gayo, Aceh",
+        "photo": "assets/robusta-gayo.jpg?v=1",
         "bgImage": "assets/bg-aceh.svg",
         "bg": "linear-gradient(145deg, #133A27 0%, #2B241A 100%)",
         "badge": "#1C4E35",
