@@ -497,114 +497,45 @@
 
     <!-- TAB 6: DASHBOARD (GRAPH & SUMMARY PENJUALAN) -->
     <section id="tab-dashboard" style="display:none; flex-direction:column; gap:18px;">
-      <!-- KPI Summary Cards -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px;">
-        <div class="panel" style="padding:18px;">
-          <small class="mono" style="color:var(--ink-muted); font-size:0.72rem; text-transform:uppercase;">Akses Hari Ini</small>
-          <div id="kpiToday" style="font-size:1.9rem; font-weight:700; color:var(--gold); margin-top:6px;">—</div>
-          <small style="color:var(--ink-muted); font-size:0.76rem;">Total kunjungan web</small>
-        </div>
-        <div class="panel" style="padding:18px;">
-          <small class="mono" style="color:var(--ink-muted); font-size:0.72rem; text-transform:uppercase;">Total 14 Hari</small>
-          <div id="kpiTotal14" style="font-size:1.9rem; font-weight:700; color:var(--ink); margin-top:6px;">—</div>
-          <small style="color:var(--ink-muted); font-size:0.76rem;">Akumulasi kunjungan</small>
-        </div>
-        <div class="panel" style="padding:18px;">
-          <small class="mono" style="color:var(--ink-muted); font-size:0.72rem; text-transform:uppercase;">Asal Indonesia (ID)</small>
-          <div id="kpiIdPct" style="font-size:1.9rem; font-weight:700; color:#4ADE80; margin-top:6px;">—</div>
-          <small id="kpiIdHint" style="color:var(--ink-muted); font-size:0.76rem;">Menunggu koneksi statistik</small>
-        </div>
-        <div class="panel" style="padding:18px; border-color:rgba(229,160,59,0.4);">
-          <small class="mono" style="color:var(--gold); font-size:0.72rem; text-transform:uppercase;">Summary Penjualan</small>
-          <div style="font-size:1.4rem; font-weight:700; color:var(--ink); margin-top:10px;">Segera Hadir</div>
-          <small style="color:var(--ink-muted); font-size:0.76rem;">Siap dihubungkan (WA / omzet)</small>
-        </div>
-      </div>
-
-      <!-- 2 Simple Graphs -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:18px;">
-        <div class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <div>
-              <h3 style="font-size:1.05rem;">Grafik Akses Harian</h3>
-              <small style="color:var(--ink-muted);">Jumlah kunjungan per hari (14 hari terakhir)</small>
-            </div>
-            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem;" onclick="loadDashboardStats()">↻ Muat Ulang</button>
-          </div>
-          <div id="chartDaily" style="height:220px; display:flex; align-items:flex-end; justify-content:center; gap:6px; padding:12px 6px 26px; border-radius:8px; background:rgba(10,31,20,0.55); border:1px solid var(--border); position:relative;">
-            <span style="color:var(--ink-muted); font-size:0.84rem; align-self:center; text-align:center;">Belum terhubung ke endpoint statistik.<br />Isi konfigurasi Cloudflare Worker di bawah atau pantau via GA4.</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div style="margin-bottom:14px;">
-            <h3 style="font-size:1.05rem;">Asal Negara Pengunjung (IP)</h3>
-            <small style="color:var(--ink-muted);">Pantau porsi trafik Indonesia vs luar negeri</small>
-          </div>
-          <div id="chartCountry" style="min-height:220px; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:14px; border-radius:8px; background:rgba(10,31,20,0.55); border:1px solid var(--border);">
-            <span style="color:var(--ink-muted); font-size:0.84rem; text-align:center;">Belum ada data negara pengunjung.</span>
-          </div>
-          <div id="countryAlert" style="display:none; margin-top:10px; padding:9px 12px; border-radius:8px; font-size:0.82rem;"></div>
-        </div>
-      </div>
-
-      <!-- Looker Studio Quick Link (Simple 2-Graph View from GA4) -->
-      <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <!-- Primary 2-Graph Card (Data Studio / Looker Studio) -->
+      <div class="panel" style="border-color:rgba(229,160,59,0.55); padding:26px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:16px;">
           <div>
-            <h3 style="font-size:1.05rem;">Grafik Pengunjung (Looker Studio — dari GA4)</h3>
-            <small style="color:var(--ink-muted);">Tempel link laporan 2 grafik Anda (<b>Akses Harian</b> &amp; <b>Asal Negara IP</b>) dari Looker Studio agar bisa dibuka 1-klik dari Dashboard ini.</small>
+            <small class="mono" style="color:var(--gold); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em;">Statistik Pengunjung Web (Privat)</small>
+            <h3 style="font-size:1.35rem; margin-top:4px;">Grafik Akses Harian &amp; Asal Negara IP</h3>
+            <small style="color:var(--ink-muted); display:block; margin-top:4px;">
+              Berisi <b>diagram garis akses harian</b> (atas) dan <b>diagram batang asal negara pengunjung</b> (bawah) dari Google Analytics <b>G-LD8N4J5QBJ</b>.<br />
+              <i>Rekap harian pertama mulai tampil penuh ±24–48 jam setelah pemasangan.</i>
+            </small>
           </div>
-          <a id="lookerOpenBtn" href="https://datastudio.google.com/reporting/8b27bbb7-e848-42c0-b36d-e4f18f53d857/page/yZ6FG" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.8rem;">Buka Graph Statistik Kafenesia ↗</a>
+          <a id="lookerOpenBtn" href="https://datastudio.google.com/reporting/8b27bbb7-e848-42c0-b36d-e4f18f53d857/page/yZ6FG" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.9rem; padding:12px 20px;">Buka Graph Statistik Kafenesia ↗</a>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <input type="url" id="lookerUrlInput" class="input" style="flex:1; min-width:240px;" placeholder="https://lookerstudio.google.com/reporting/..." />
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding-top:14px; border-top:1px solid var(--border);">
+          <input type="url" id="lookerUrlInput" class="input" style="flex:1; min-width:240px;" placeholder="https://datastudio.google.com/reporting/..." />
           <button class="btn btn-outline" onclick="saveLookerUrl()">Simpan Link Graph</button>
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.78rem;">Buka GA4 Lengkap ↗</a>
         </div>
       </div>
 
       <!-- Future Sales Summary Slot -->
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <div>
-            <h3 style="font-size:1.05rem;">Summary Penjualan (Slot Kedepan)</h3>
-            <small style="color:var(--ink-muted);">Akan menampilkan total pesanan WA, omzet bulanan, dan varian kopi terlaris setelah pencatatan transaksi diaktifkan.</small>
-          </div>
-          <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.78rem;">Buka GA4 (G-LD8N4J5QBJ) ↗</a>
+        <div style="margin-bottom:12px;">
+          <h3 style="font-size:1.05rem;">Summary Penjualan (Slot Kedepan)</h3>
+          <small style="color:var(--ink-muted);">Akan menampilkan total pesanan WA, omzet bulanan, dan varian kopi terlaris setelah pencatatan transaksi diaktifkan.</small>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-          <div style="padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
+          <div style="padding:14px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
             <small class="mono" style="color:var(--ink-muted);">PESANAN BULAN INI</small>
             <div style="font-size:1.25rem; font-weight:700; margin-top:4px; color:var(--ink-muted);">—</div>
           </div>
-          <div style="padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
+          <div style="padding:14px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
             <small class="mono" style="color:var(--ink-muted);">OMZET (RP)</small>
             <div style="font-size:1.25rem; font-weight:700; margin-top:4px; color:var(--ink-muted);">—</div>
           </div>
-          <div style="padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
+          <div style="padding:14px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
             <small class="mono" style="color:var(--ink-muted);">VARIAN TERLARIS</small>
             <div style="font-size:1.25rem; font-weight:700; margin-top:4px; color:var(--ink-muted);">—</div>
           </div>
-        </div>
-      </div>
-
-      <!-- Optional Cloudflare Worker Connection -->
-      <div class="panel">
-        <h3 style="font-size:0.98rem; margin-bottom:6px;">Koneksi Server Statistik Privat (Cloudflare Worker)</h3>
-        <small style="color:var(--ink-muted); display:block; margin-bottom:12px;">Simpan URL Worker &amp; Kunci Admin di browser ini agar kedua grafik di atas terisi otomatis dari pengunjung asli <b>kafenesia.id</b>.</small>
-        <div class="form-grid">
-          <div class="field">
-            <label>Stats Worker URL</label>
-            <input type="url" id="statsWorkerUrl" class="input" placeholder="https://kafenesia-stats.xxxx.workers.dev" />
-          </div>
-          <div class="field">
-            <label>Admin Key (Rahasia)</label>
-            <input type="password" id="statsAdminKey" class="input" placeholder="Kunci rahasia dashboard" />
-          </div>
-        </div>
-        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
-          <button class="btn btn-gold" onclick="saveStatsConfig()">Simpan Koneksi &amp; Muat Data</button>
-          <button class="btn btn-outline" onclick="clearStatsConfig()">Reset Koneksi</button>
         </div>
       </div>
     </section>
@@ -666,11 +597,15 @@
       if (lookerInput) lookerInput.value = lookerUrl;
       if (lookerBtn) lookerBtn.href = lookerUrl;
 
-      const url = localStorage.getItem('kafenesia_stats_url') || '';
-      const key = localStorage.getItem('kafenesia_stats_key') || '';
-      document.getElementById('statsWorkerUrl').value = url;
-      document.getElementById('statsAdminKey').value = key;
-      if (url && key) loadDashboardStats();
+      const urlInput = document.getElementById('statsWorkerUrl');
+      const keyInput = document.getElementById('statsAdminKey');
+      if (urlInput && keyInput) {
+        const url = localStorage.getItem('kafenesia_stats_url') || '';
+        const key = localStorage.getItem('kafenesia_stats_key') || '';
+        urlInput.value = url;
+        keyInput.value = key;
+        if (url && key) loadDashboardStats();
+      }
     }
 
     window.saveLookerUrl = function() {
