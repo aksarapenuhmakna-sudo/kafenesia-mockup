@@ -304,6 +304,7 @@
       <button class="tab-btn active" onclick="switchTab('so', this)">1–3. Arabika / Robusta / Liberika</button>
       <button class="tab-btn" onclick="switchTab('blend', this)">4. Blend (Espresso, Premium, Kopi Rempah)</button>
       <button class="tab-btn" onclick="switchTab('gallery', this)">5. Galery (Foto &amp; Deskripsi)</button>
+      <button class="tab-btn" onclick="switchTab('dashboard', this)">6. Dashboard</button>
     </div>
 
     <!-- TAB 1: SINGLE ORIGIN -->
@@ -493,6 +494,105 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 6: DASHBOARD (GRAPH & SUMMARY PENJUALAN) -->
+    <section id="tab-dashboard" style="display:none; flex-direction:column; gap:18px;">
+      <!-- KPI Summary Cards -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px;">
+        <div class="panel" style="padding:18px;">
+          <small class="mono" style="color:var(--ink-muted); font-size:0.72rem; text-transform:uppercase;">Akses Hari Ini</small>
+          <div id="kpiToday" style="font-size:1.9rem; font-weight:700; color:var(--gold); margin-top:6px;">—</div>
+          <small style="color:var(--ink-muted); font-size:0.76rem;">Total kunjungan web</small>
+        </div>
+        <div class="panel" style="padding:18px;">
+          <small class="mono" style="color:var(--ink-muted); font-size:0.72rem; text-transform:uppercase;">Total 14 Hari</small>
+          <div id="kpiTotal14" style="font-size:1.9rem; font-weight:700; color:var(--ink); margin-top:6px;">—</div>
+          <small style="color:var(--ink-muted); font-size:0.76rem;">Akumulasi kunjungan</small>
+        </div>
+        <div class="panel" style="padding:18px;">
+          <small class="mono" style="color:var(--ink-muted); font-size:0.72rem; text-transform:uppercase;">Asal Indonesia (ID)</small>
+          <div id="kpiIdPct" style="font-size:1.9rem; font-weight:700; color:#4ADE80; margin-top:6px;">—</div>
+          <small id="kpiIdHint" style="color:var(--ink-muted); font-size:0.76rem;">Menunggu koneksi statistik</small>
+        </div>
+        <div class="panel" style="padding:18px; border-color:rgba(229,160,59,0.4);">
+          <small class="mono" style="color:var(--gold); font-size:0.72rem; text-transform:uppercase;">Summary Penjualan</small>
+          <div style="font-size:1.4rem; font-weight:700; color:var(--ink); margin-top:10px;">Segera Hadir</div>
+          <small style="color:var(--ink-muted); font-size:0.76rem;">Siap dihubungkan (WA / omzet)</small>
+        </div>
+      </div>
+
+      <!-- 2 Simple Graphs -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:18px;">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.05rem;">Grafik Akses Harian</h3>
+              <small style="color:var(--ink-muted);">Jumlah kunjungan per hari (14 hari terakhir)</small>
+            </div>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem;" onclick="loadDashboardStats()">↻ Muat Ulang</button>
+          </div>
+          <div id="chartDaily" style="height:220px; display:flex; align-items:flex-end; justify-content:center; gap:6px; padding:12px 6px 26px; border-radius:8px; background:rgba(10,31,20,0.55); border:1px solid var(--border); position:relative;">
+            <span style="color:var(--ink-muted); font-size:0.84rem; align-self:center; text-align:center;">Belum terhubung ke endpoint statistik.<br />Isi konfigurasi Cloudflare Worker di bawah atau pantau via GA4.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="margin-bottom:14px;">
+            <h3 style="font-size:1.05rem;">Asal Negara Pengunjung (IP)</h3>
+            <small style="color:var(--ink-muted);">Pantau porsi trafik Indonesia vs luar negeri</small>
+          </div>
+          <div id="chartCountry" style="min-height:220px; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:14px; border-radius:8px; background:rgba(10,31,20,0.55); border:1px solid var(--border);">
+            <span style="color:var(--ink-muted); font-size:0.84rem; text-align:center;">Belum ada data negara pengunjung.</span>
+          </div>
+          <div id="countryAlert" style="display:none; margin-top:10px; padding:9px 12px; border-radius:8px; font-size:0.82rem;"></div>
+        </div>
+      </div>
+
+      <!-- Future Sales Summary Slot -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1.05rem;">Summary Penjualan (Slot Kedepan)</h3>
+            <small style="color:var(--ink-muted);">Akan menampilkan total pesanan WA, omzet bulanan, dan varian kopi terlaris setelah pencatatan transaksi diaktifkan.</small>
+          </div>
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.78rem;">Buka GA4 (G-LD8N4J5QBJ) ↗</a>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+          <div style="padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
+            <small class="mono" style="color:var(--ink-muted);">PESANAN BULAN INI</small>
+            <div style="font-size:1.25rem; font-weight:700; margin-top:4px; color:var(--ink-muted);">—</div>
+          </div>
+          <div style="padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
+            <small class="mono" style="color:var(--ink-muted);">OMZET (RP)</small>
+            <div style="font-size:1.25rem; font-weight:700; margin-top:4px; color:var(--ink-muted);">—</div>
+          </div>
+          <div style="padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--border);">
+            <small class="mono" style="color:var(--ink-muted);">VARIAN TERLARIS</small>
+            <div style="font-size:1.25rem; font-weight:700; margin-top:4px; color:var(--ink-muted);">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Cloudflare Worker Connection -->
+      <div class="panel">
+        <h3 style="font-size:0.98rem; margin-bottom:6px;">Koneksi Server Statistik Privat (Cloudflare Worker)</h3>
+        <small style="color:var(--ink-muted); display:block; margin-bottom:12px;">Simpan URL Worker &amp; Kunci Admin di browser ini agar kedua grafik di atas terisi otomatis dari pengunjung asli <b>kafenesia.id</b>.</small>
+        <div class="form-grid">
+          <div class="field">
+            <label>Stats Worker URL</label>
+            <input type="url" id="statsWorkerUrl" class="input" placeholder="https://kafenesia-stats.xxxx.workers.dev" />
+          </div>
+          <div class="field">
+            <label>Admin Key (Rahasia)</label>
+            <input type="password" id="statsAdminKey" class="input" placeholder="Kunci rahasia dashboard" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="saveStatsConfig()">Simpan Koneksi &amp; Muat Data</button>
+          <button class="btn btn-outline" onclick="clearStatsConfig()">Reset Koneksi</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -537,8 +637,126 @@
       document.getElementById('tab-so').style.display = tab === 'so' ? 'grid' : 'none';
       document.getElementById('tab-blend').style.display = tab === 'blend' ? 'grid' : 'none';
       document.getElementById('tab-gallery').style.display = tab === 'gallery' ? 'grid' : 'none';
+      document.getElementById('tab-dashboard').style.display = tab === 'dashboard' ? 'flex' : 'none';
       if (tab === 'gallery') renderGalleryEditorList();
+      if (tab === 'dashboard') initDashboardConfig();
     };
+
+    // --- DASHBOARD (2 SIMPLE GRAPHS + SALES SUMMARY SLOT) ---
+    function initDashboardConfig() {
+      const url = localStorage.getItem('kafenesia_stats_url') || '';
+      const key = localStorage.getItem('kafenesia_stats_key') || '';
+      document.getElementById('statsWorkerUrl').value = url;
+      document.getElementById('statsAdminKey').value = key;
+      if (url && key) loadDashboardStats();
+    }
+
+    window.saveStatsConfig = function() {
+      const url = document.getElementById('statsWorkerUrl').value.trim().replace(/\/+$/, '');
+      const key = document.getElementById('statsAdminKey').value.trim();
+      if (!url || !key) return showStatus('Isi Stats Worker URL dan Admin Key terlebih dahulu.', false);
+      localStorage.setItem('kafenesia_stats_url', url);
+      localStorage.setItem('kafenesia_stats_key', key);
+      showStatus('Koneksi statistik tersimpan. Memuat data...', true);
+      loadDashboardStats();
+    };
+
+    window.clearStatsConfig = function() {
+      localStorage.removeItem('kafenesia_stats_url');
+      localStorage.removeItem('kafenesia_stats_key');
+      document.getElementById('statsWorkerUrl').value = '';
+      document.getElementById('statsAdminKey').value = '';
+      document.getElementById('kpiToday').textContent = '—';
+      document.getElementById('kpiTotal14').textContent = '—';
+      document.getElementById('kpiIdPct').textContent = '—';
+      document.getElementById('kpiIdHint').textContent = 'Menunggu koneksi statistik';
+      document.getElementById('countryAlert').style.display = 'none';
+      document.getElementById('chartDaily').innerHTML = '<span style="color:var(--ink-muted); font-size:0.84rem; align-self:center; text-align:center;">Koneksi statistik direset.</span>';
+      document.getElementById('chartCountry').innerHTML = '<span style="color:var(--ink-muted); font-size:0.84rem; text-align:center;">Belum ada data negara pengunjung.</span>';
+    };
+
+    window.loadDashboardStats = async function() {
+      const url = (localStorage.getItem('kafenesia_stats_url') || '').replace(/\/+$/, '');
+      const key = localStorage.getItem('kafenesia_stats_key') || '';
+      if (!url || !key) return;
+      try {
+        const res = await fetch(`${url}/stats?days=14`, {
+          headers: { 'X-Admin-Key': key }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderDailyChart(data.daily || []);
+        renderCountryChart(data.countries || {});
+      } catch (e) {
+        showStatus('Gagal memuat data dashboard: ' + e.message, false);
+      }
+    };
+
+    function renderDailyChart(daily) {
+      const box = document.getElementById('chartDaily');
+      if (!daily.length) {
+        box.innerHTML = '<span style="color:var(--ink-muted); font-size:0.84rem; align-self:center;">Belum ada kunjungan tercatat.</span>';
+        return;
+      }
+      const maxVal = Math.max(1, ...daily.map(d => d.count || 0));
+      const total = daily.reduce((s, d) => s + (d.count || 0), 0);
+      const today = daily[daily.length - 1]?.count || 0;
+      document.getElementById('kpiToday').textContent = today.toLocaleString('id-ID');
+      document.getElementById('kpiTotal14').textContent = total.toLocaleString('id-ID');
+      box.innerHTML = daily.map(d => {
+        const pct = Math.max(6, Math.round(((d.count || 0) / maxVal) * 100));
+        const label = (d.date || '').slice(5);
+        return `
+          <div style="flex:1; min-width:14px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px;" title="${d.date}: ${d.count} akses">
+            <span style="font-size:0.65rem; color:var(--ink-muted);">${d.count || 0}</span>
+            <div style="width:100%; max-width:26px; height:${pct}%; background:linear-gradient(180deg, #E5A03B 0%, #B8771E 100%); border-radius:4px 4px 0 0;"></div>
+            <span style="font-size:0.62rem; color:var(--ink-muted); position:absolute; bottom:6px;"></span>
+          </div>`;
+      }).join('') + `<div style="position:absolute; bottom:6px; left:10px; right:10px; display:flex; justify-content:space-between; font-size:0.66rem; color:var(--ink-muted);"><span>${daily[0]?.date || ''}</span><span>${daily[daily.length - 1]?.date || ''}</span></div>`;
+    }
+
+    function renderCountryChart(countries) {
+      const box = document.getElementById('chartCountry');
+      const entries = Object.entries(countries).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        box.innerHTML = '<span style="color:var(--ink-muted); font-size:0.84rem; text-align:center;">Belum ada data negara pengunjung.</span>';
+        return;
+      }
+      const total = entries.reduce((s, [, c]) => s + c, 0) || 1;
+      const idCount = countries['ID'] || 0;
+      const idPct = Math.round((idCount / total) * 100);
+      const foreignPct = 100 - idPct;
+      document.getElementById('kpiIdPct').textContent = idPct + '%';
+      document.getElementById('kpiIdPct').style.color = idPct >= 70 ? '#4ADE80' : '#F87171';
+      document.getElementById('kpiIdHint').textContent = `${idCount} dari ${total} akses`;
+      const alertBox = document.getElementById('countryAlert');
+      alertBox.style.display = 'block';
+      if (foreignPct > 30) {
+        alertBox.style.background = 'rgba(212,39,32,0.18)';
+        alertBox.style.border = '1px solid rgba(212,39,32,0.5)';
+        alertBox.style.color = '#FCA5A5';
+        alertBox.textContent = `Perhatian: ${foreignPct}% akses berasal dari luar Indonesia. Periksa sumber tautan / promosi / bot.`;
+      } else {
+        alertBox.style.background = 'rgba(74,222,128,0.14)';
+        alertBox.style.border = '1px solid rgba(74,222,128,0.4)';
+        alertBox.style.color = '#86EFAC';
+        alertBox.textContent = `Aman: mayoritas akses (${idPct}%) berasal dari Indonesia.`;
+      }
+      box.innerHTML = entries.slice(0, 6).map(([code, count]) => {
+        const pct = Math.round((count / total) * 100);
+        const color = code === 'ID' ? '#4ADE80' : '#E5A03B';
+        return `
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+              <strong>${code === 'ID' ? 'ID — Indonesia' : code}</strong>
+              <span class="mono" style="color:var(--ink-muted);">${count} (${pct}%)</span>
+            </div>
+            <div style="width:100%; height:10px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden;">
+              <div style="width:${Math.max(4, pct)}%; height:100%; background:${color}; border-radius:999px;"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
 
     // --- SINGLE ORIGIN ---
     function initSo() {
