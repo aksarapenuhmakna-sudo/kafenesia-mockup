@@ -548,6 +548,21 @@
         </div>
       </div>
 
+      <!-- Looker Studio Quick Link (Simple 2-Graph View from GA4) -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1.05rem;">Grafik Pengunjung (Looker Studio — dari GA4)</h3>
+            <small style="color:var(--ink-muted);">Tempel link laporan 2 grafik Anda (<b>Akses Harian</b> &amp; <b>Asal Negara IP</b>) dari Looker Studio agar bisa dibuka 1-klik dari Dashboard ini.</small>
+          </div>
+          <a id="lookerOpenBtn" href="https://lookerstudio.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.8rem;">Buka Graph Looker Studio ↗</a>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input type="url" id="lookerUrlInput" class="input" style="flex:1; min-width:240px;" placeholder="https://lookerstudio.google.com/reporting/..." />
+          <button class="btn btn-outline" onclick="saveLookerUrl()">Simpan Link Graph</button>
+        </div>
+      </div>
+
       <!-- Future Sales Summary Slot -->
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
@@ -642,14 +657,28 @@
       if (tab === 'dashboard') initDashboardConfig();
     };
 
-    // --- DASHBOARD (2 SIMPLE GRAPHS + SALES SUMMARY SLOT) ---
+    // --- DASHBOARD (2 SIMPLE GRAPHS + LOOKER STUDIO + SALES SUMMARY SLOT) ---
     function initDashboardConfig() {
+      const lookerUrl = localStorage.getItem('kafenesia_looker_url') || '';
+      const lookerInput = document.getElementById('lookerUrlInput');
+      const lookerBtn = document.getElementById('lookerOpenBtn');
+      if (lookerInput) lookerInput.value = lookerUrl;
+      if (lookerBtn) lookerBtn.href = lookerUrl || 'https://lookerstudio.google.com/';
+
       const url = localStorage.getItem('kafenesia_stats_url') || '';
       const key = localStorage.getItem('kafenesia_stats_key') || '';
       document.getElementById('statsWorkerUrl').value = url;
       document.getElementById('statsAdminKey').value = key;
       if (url && key) loadDashboardStats();
     }
+
+    window.saveLookerUrl = function() {
+      const url = document.getElementById('lookerUrlInput').value.trim();
+      if (!url) return showStatus('Tempel link Looker Studio terlebih dahulu.', false);
+      localStorage.setItem('kafenesia_looker_url', url);
+      document.getElementById('lookerOpenBtn').href = url;
+      showStatus('Link Graph Looker Studio tersimpan di Dashboard.', true);
+    };
 
     window.saveStatsConfig = function() {
       const url = document.getElementById('statsWorkerUrl').value.trim().replace(/\/+$/, '');
